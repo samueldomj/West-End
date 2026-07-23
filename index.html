@@ -116,7 +116,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="padding:96px clamp(20px,5vw,80px);background:#FAF8F4">
-  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:72px;align-items:center">
+  <div style="{{ gridIntro }}">
     <div>
       <p style="font-size:17px;line-height:1.8;color:#5C4A3A;margin:0 0 22px">In the heart of downtown Dallas, the West End Historic District stands as one of the city's most iconic and vibrant destinations. With its red-brick streets, preserved 19th-century architecture, and energetic atmosphere, the West End blends rich history with modern experiences.</p>
       <p style="font-size:17px;line-height:1.8;color:#5C4A3A;margin:0 0 32px">Originally developed in the late 1800s as a trading hub fueled by the arrival of the railroad, those same historic warehouses have been transformed into restaurants, bars, and entertainment venues — giving the area a character that feels both nostalgic and alive.</p>
@@ -203,7 +203,7 @@ a:hover{color:#8B7355}
 <section style="background:#EDE6D6;padding:96px clamp(20px,5vw,80px)">
   <div style="max-width:1280px;margin:0 auto">
     <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,42px);color:#1A1410;font-weight:700;margin:0 0 48px">Six Must-Visit Restaurants</h2>
-    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:16px">
+    <div style="{{ gridMosaic }}">
       <div onClick="{{ goDining }}" style="cursor: pointer; position: relative; min-height: 420px; padding: 40px; display: flex; flex-direction: column; justify-content: flex-end; background-image:linear-gradient(160deg,rgba(0,0,0,0.75),rgba(0,0,0,0.55)),url('uploads/the-liam-steakhouse-sm.webp');background-size:cover;background-position:center;color:#F5F0E8">
         <div style="display:inline-block;font-size:11px;letter-spacing:1px;color:#C4A97E;border:1px solid rgba(196,169,126,0.5);padding:6px 12px;border-radius:2px;margin-bottom:20px;width:fit-content">★ Best Steakhouse Dallas 2025</div>
         <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;font-weight:700;margin-bottom:8px">The Liam's Steakhouse</div>
@@ -304,7 +304,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="padding:96px clamp(20px,5vw,80px);background:#FAF8F4">
-  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:0.8fr 2fr;gap:72px;align-items:start">
+  <div style="{{ gridHistory }}">
     <div style="{{ historyQuoteStyle }}">
       <p style="font-family:'Bebas Neue',sans-serif;font-style:italic;font-size:19px;line-height:1.6;color:#1A1410;margin:0 0 16px">"Those same historic warehouses have been transformed into restaurants, bars, and entertainment venues — giving the area a unique character that feels both nostalgic and alive."</p>
       <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#9E8775">Dallas West End Historic District</div>
@@ -395,7 +395,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#FAF8F4">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:480px">
+  <div style="{{ gridRow480 }}">
     <div style="padding:80px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center">
       <img src="uploads/logo-margarita-fest-2cddb52a.png" alt="Margarita Fest logo" style="width:140px;height:auto;margin-bottom:18px">
       <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C8391A;font-weight:600;margin-bottom:16px">Labor Day Weekend</div>
@@ -418,7 +418,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#FAF8F4">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:480px">
+  <div style="{{ gridRow480 }}">
     <div style="position:relative;overflow:hidden;order:1">
       <sc-for list="{{ tasteSlides }}" as="slide" hint-placeholder-count="1">
         <div style="{{ slide.style }}"></div>
@@ -439,7 +439,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#1A1410">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:480px">
+  <div style="{{ gridRow480 }}">
     <div style="padding:80px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center">
       <img src="uploads/logo-zombie-crawl-89012318.png" alt="Zombie Crawl logo" style="width:140px;height:auto;margin-bottom:18px">
       <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C4A97E;font-weight:600;margin-bottom:16px">Halloween Season</div>
@@ -461,7 +461,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#1A1410">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:480px">
+  <div style="{{ gridRow480 }}">
     <div style="position:relative;overflow:hidden;order:1">
       <sc-for list="{{ texasOuSlides }}" as="slide" hint-placeholder-count="1">
         <div style="{{ slide.style }}"></div>
@@ -534,7 +534,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#FAF8F4;border-top:1px solid rgba(26,20,16,0.08)">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+  <div style="{{ gridRow560 }}">
     <div style="background-image:linear-gradient(160deg,rgba(26,20,16,0.15),rgba(139,115,85,0.12)),url('uploads/the-liam-steakhouse-sm.webp');background-size:cover;background-position:center"></div>
     <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center">
       <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Modern Steakhouse</div>
@@ -551,7 +551,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08)">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+  <div style="{{ gridRow560 }}">
     <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center;order:2">
       <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Mexican Cuisine · Scratch Kitchen</div>
       <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3vw,36px);color:#1A1410;font-weight:700;margin:0 0 8px">RJ Mexican Cuisine</h2>
@@ -568,7 +568,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#FAF8F4;border-top:1px solid rgba(26,20,16,0.08)">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+  <div style="{{ gridRow560 }}">
     <div style="background-image:linear-gradient(150deg,rgba(26,42,26,0.12),rgba(26,20,16,0.12)),url('uploads/3eleven-kitchen-sm.webp');background-size:cover;background-position:center"></div>
     <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center">
       <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Modern American · Cocktails</div>
@@ -585,7 +585,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08)">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+  <div style="{{ gridRow560 }}">
     <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center;order:2">
       <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Authentic Texas BBQ</div>
       <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3vw,36px);color:#1A1410;font-weight:700;margin:0 0 8px">Moak's Family Texas BBQ</h2>
@@ -600,7 +600,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#FAF8F4;border-top:1px solid rgba(26,20,16,0.08)">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+  <div style="{{ gridRow560 }}">
     <div style="background-image:linear-gradient(150deg,rgba(26,20,16,0.12),rgba(26,20,16,0.15)),url('uploads/chets-dallas-sm.webp');background-size:cover;background-position:center"></div>
     <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center">
       <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Irish-American · Social Dining</div>
@@ -617,7 +617,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08);border-bottom:1px solid rgba(26,20,16,0.08)">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+  <div style="{{ gridRow560 }}">
     <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center;order:2">
       <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Street Tacos · Modern Edge</div>
       <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3vw,36px);color:#1A1410;font-weight:700;margin:0 0 8px">Más Street Tacos</h2>
@@ -647,7 +647,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#FAF8F4">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+  <div style="{{ gridRow420 }}">
     <div style="background-image:linear-gradient(150deg,rgba(13,51,73,0.1),rgba(26,90,107,0.1)),url('uploads/dallas-world-aquarium-compressed-9e86a3ed-sm.webp');background-size:cover;background-position:center"></div>
     <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center">
       <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚶 5 min walk · 0.2 miles</div>
@@ -660,7 +660,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08)">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+  <div style="{{ gridRow420 }}">
     <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center;order:2">
       <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚶 2 min walk · 0.09 miles</div>
       <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">History &amp; Human Rights Museum</div>
@@ -673,7 +673,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#FAF8F4;border-top:1px solid rgba(26,20,16,0.08)">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+  <div style="{{ gridRow420 }}">
     <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center;order:2">
       <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚶 5 min walk · 0.2 miles</div>
       <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">Memorial · Philip Johnson Architecture</div>
@@ -686,7 +686,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08)">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+  <div style="{{ gridRow420 }}">
     <div style="background-image:linear-gradient(150deg,rgba(0,61,165,0.1),rgba(26,20,16,0.1)),url('uploads/perot-museum-of-nature-compressed-30ca7dfd-sm.webp');background-size:cover;background-position:center"></div>
     <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center">
       <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚶 9 min walk · 0.4 miles</div>
@@ -699,7 +699,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#FAF8F4;border-top:1px solid rgba(26,20,16,0.08)">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+  <div style="{{ gridRow420 }}">
     <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center;order:2">
       <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚶 15 min walk · 0.6 miles</div>
       <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">Iconic Landmark · Observation Deck</div>
@@ -712,7 +712,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08)">
-  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+  <div style="{{ gridRow420 }}">
     <div style="background-image:linear-gradient(150deg,rgba(0,61,165,0.1),rgba(26,20,16,0.12)),url('uploads/american-airlines-compressed-sm.webp');background-size:cover;background-position:center"></div>
     <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center">
       <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚗 Minutes away</div>
@@ -756,7 +756,7 @@ a:hover{color:#8B7355}
 </section>
 
 <section style="background:#EDE6D6;padding:96px clamp(20px,5vw,80px)">
-  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+  <div style="{{ gridStayFeatured }}">
     <div>
       <div style="display:inline-block;font-size:12px;color:#F5F0E8;background:#C8391A;padding:8px 16px;border-radius:2px;margin-bottom:22px">⭐ Closest to West End · 4 min walk</div>
       <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,3vw,34px);color:#1A1410;font-weight:700;margin:0 0 8px">SpringHill Suites by Marriott Dallas Downtown / West End</h2>
@@ -1019,6 +1019,13 @@ class Component extends DCLogic {
       scrollHotelsLeft: () => { if (this.hotelsScrollRef.current) this.hotelsScrollRef.current.scrollBy({ left: -300, behavior: 'smooth' }); },
       scrollHotelsRight: () => { if (this.hotelsScrollRef.current) this.hotelsScrollRef.current.scrollBy({ left: 300, behavior: 'smooth' }); },
       historyQuoteStyle: `${this.state.isMobile ? 'position:static' : 'position:sticky;top:110px'};border-left:2px solid #C8391A;padding-left:24px`,
+      gridRow480: this.state.isMobile ? 'display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(240px,auto)' : 'display:grid;grid-template-columns:1fr 1fr;min-height:480px',
+      gridRow560: this.state.isMobile ? 'display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(240px,auto)' : 'display:grid;grid-template-columns:1fr 1fr;min-height:560px',
+      gridRow420: this.state.isMobile ? 'display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(240px,auto)' : 'display:grid;grid-template-columns:1fr 1fr;min-height:420px',
+      gridIntro: this.state.isMobile ? 'display:grid;grid-template-columns:1fr;gap:32px;max-width:1280px;margin:0 auto' : 'max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:72px;align-items:center',
+      gridHistory: this.state.isMobile ? 'display:grid;grid-template-columns:1fr;gap:32px;max-width:1280px;margin:0 auto' : 'max-width:1280px;margin:0 auto;display:grid;grid-template-columns:0.8fr 2fr;gap:72px;align-items:start',
+      gridMosaic: this.state.isMobile ? 'display:grid;grid-template-columns:1fr;gap:16px' : 'display:grid;grid-template-columns:1.3fr 1fr;gap:16px',
+      gridStayFeatured: this.state.isMobile ? 'display:grid;grid-template-columns:1fr;gap:32px;max-width:1280px;margin:0 auto' : 'max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center',
       toggleMobile: () => this.setState(s => ({ mobileOpen: !s.mobileOpen })),
       mapOpen: this.state.mapOpen,
       showPreloader: !this.state.preloaderDone,
