@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Google+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes archPulse{0%,100%{opacity:0.55;transform:scale(0.96)}50%{opacity:1;transform:scale(1)}}
+body{margin:0;background:#FAF8F4}
+a{color:#C8391A;text-decoration:none}
+a:hover{color:#8B7355}
+::selection{background:#C8391A;color:#F5F0E8}
+#hotels-scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="background:#FAF8F4;color:#5C4A3A;font-family:'Google Sans','Roboto',sans-serif;min-height:100vh;position:relative;overflow-x:hidden">
+
+<sc-if value="{{ showPreloader }}" hint-placeholder-val="{{ true }}">
+  <div style="{{ preloaderStyle }}">
+    <div style="width:150px;height:175px;position:relative">
+      <svg viewBox="0 0 600 700" fill="none" style="width:100%;height:100%;animation:archPulse 1.6s ease-in-out infinite">
+        <path d="M60 680 L60 280 Q60 60 300 60 Q540 60 540 280 L540 680" stroke="white" stroke-width="8" fill="none"></path>
+        <path d="M100 680 L100 295 Q100 110 300 110 Q500 110 500 295 L500 680" stroke="white" stroke-width="4" fill="none" opacity=".5"></path>
+        <path d="M140 680 L140 310 Q140 160 300 160 Q460 160 460 310 L460 680" stroke="white" stroke-width="2" fill="none" opacity=".25"></path>
+      </svg>
+    </div>
+    <div style="margin-top:26px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:#F5F0E8">WEST END</div>
+    <div style="margin-top:6px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.7)">Historic District</div>
+  </div>
+</sc-if>
+
+<nav style="position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(20px,5vw,80px);background:rgba(26,20,16,0.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)">
+  <div onClick="{{ goHome }}" style="cursor:pointer;display:flex;flex-direction:column;line-height:1">
+    <span style="font-family:'Bebas Neue',sans-serif;font-size:21px;font-weight:700;color:#F5F0E8;letter-spacing:0.3px">West End</span>
+    <span style="font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#C4A97E;margin-top:3px">Historic District</span>
+  </div>
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ toggleMobile }}" style="display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px" aria-label="Menu">
+      <span style="width:24px;height:2px;background:#F5F0E8;display:block"></span>
+      <span style="width:24px;height:2px;background:#F5F0E8;display:block"></span>
+      <span style="width:24px;height:2px;background:#F5F0E8;display:block"></span>
+    </div>
+  </sc-if>
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;gap:30px;align-items:center">
+        <a onClick="{{ goHistory }}" style="{{ navLinkStyle_history }}" href="javascript:void(0)">History</a>
+        <a onClick="{{ goEvents }}" style="{{ navLinkStyle_events }}" href="javascript:void(0)">Events</a>
+        <a onClick="{{ goDining }}" style="{{ navLinkStyle_dining }}" href="javascript:void(0)">Dining</a>
+        <a onClick="{{ goAttractions }}" style="{{ navLinkStyle_attractions }}" href="javascript:void(0)">Attractions</a>
+        <a onClick="{{ goStay }}" style="{{ navLinkStyle_stay }}" href="javascript:void(0)">Stay</a>
+        <a onClick="{{ goVisit }}" style="padding:11px 22px;background:#C8391A;color:#F5F0E8;border-radius:2px;font-size:13px;font-weight:600;letter-spacing:0.3px" href="javascript:void(0)">Plan Your Visit</a>
+      </div>
+    </sc-if>
+  
+</nav>
+
+<sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:190;background:#1A1410;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;animation:fadeIn 0.25s ease both">
+    <a onClick="{{ goHomeMobile }}" style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#F5F0E8" href="javascript:void(0)">Home</a>
+    <a onClick="{{ goHistoryMobile }}" style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#F5F0E8" href="javascript:void(0)">History</a>
+    <a onClick="{{ goEventsMobile }}" style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#F5F0E8" href="javascript:void(0)">Events</a>
+    <a onClick="{{ goDiningMobile }}" style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#F5F0E8" href="javascript:void(0)">Dining</a>
+    <a onClick="{{ goAttractionsMobile }}" style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#F5F0E8" href="javascript:void(0)">Attractions</a>
+    <a onClick="{{ goStayMobile }}" style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#F5F0E8" href="javascript:void(0)">Stay</a>
+    <a onClick="{{ goVisitMobile }}" style="margin-top:10px;padding:13px 30px;background:#C8391A;color:#F5F0E8;border-radius:2px;font-size:15px;font-weight:600">Plan Your Visit</a>
+    <div onClick="{{ toggleMobile }}" style="position:absolute;top:22px;right:24px;color:#F5F0E8;font-size:28px;cursor:pointer;line-height:1">×</div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<main data-screen-label="Home">
+
+<section style="position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#1A1410">
+  <sc-for list="{{ heroSlides }}" as="slide" hint-placeholder-count="1">
+    <div style="{{ slide.style }}"></div>
+  </sc-for>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,5,0.62),rgba(10,7,5,0.72));z-index:1"></div>
+  <div style="position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:520px;height:600px;opacity:0.14;pointer-events:none;z-index:1">
+    <svg viewBox="0 0 600 700" fill="none" style="width:100%;height:100%">
+      <path d="M60 680 L60 280 Q60 60 300 60 Q540 60 540 280 L540 680" stroke="white" stroke-width="8" fill="none"></path>
+      <path d="M100 680 L100 295 Q100 110 300 110 Q500 110 500 295 L500 680" stroke="white" stroke-width="4" fill="none" opacity=".5"></path>
+      <path d="M140 680 L140 310 Q140 160 300 160 Q460 160 460 310 L460 680" stroke="white" stroke-width="2" fill="none" opacity=".25"></path>
+      <rect x="200" y="500" width="200" height="180" stroke="white" stroke-width="3" fill="none" opacity=".3"></rect>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:140px clamp(20px,5vw,80px) 100px;width:100%;box-sizing:border-box;animation:fadeUp 0.9s ease both">
+    <div style="font-size:12px;letter-spacing:3.5px;text-transform:uppercase;color:#C4A97E;margin-bottom:26px">Dallas · Texas · Est. 1800s</div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:700;font-size:clamp(48px,8vw,104px);line-height:1.02;color:#F5F0E8;margin:0 0 28px;max-width:900px">Where Dallas <em style="color:#C4A97E;font-style:italic">Began</em></h1>
+    <p style="font-size:19px;line-height:1.6;color:rgba(245,240,232,0.78);max-width:640px;margin:0 0 44px;font-weight:300">Red-brick streets. Preserved 19th-century architecture. A district that blends rich history with the most energetic dining, events, and culture in downtown Dallas.</p>
+    <div style="display:flex;gap:18px;flex-wrap:wrap">
+      <a onClick="{{ goVisit }}" href="javascript:void(0)" style="padding:17px 36px;background:#C8391A;color:#F5F0E8;font-size:14px;font-weight:600;letter-spacing:0.4px;border-radius:2px">Plan Your Visit</a>
+      <a onClick="{{ goHistory }}" href="javascript:void(0)" style="padding:17px 36px;border:1px solid rgba(245,240,232,0.4);color:#F5F0E8;font-size:14px;font-weight:600;letter-spacing:0.4px;border-radius:2px">Discover the History</a>
+    </div>
+  </div>
+  <div style="position:absolute;right:clamp(20px,5vw,80px);bottom:44px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2">
+    <span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.5);writing-mode:vertical-rl">Scroll</span>
+    <div style="width:1px;height:52px;background:rgba(245,240,232,0.35)"></div>
+  </div>
+</section>
+
+<section style="background: #C8391A; padding: 56px clamp(20px,5vw,80px); display: none">
+  <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 32px; text-align: center">
+    <div><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.5vw,42px);color:#F5F0E8;font-weight:700">1800s</div><div style="font-size:12px;color:rgba(245,240,232,0.85);margin-top:8px;letter-spacing:0.3px">Founded as Dallas's first hub</div></div>
+    <div><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.5vw,42px);color:#F5F0E8;font-weight:700">6+</div><div style="font-size:12px;color:rgba(245,240,232,0.85);margin-top:8px;letter-spacing:0.3px">Award-winning restaurants</div></div>
+    <div><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.5vw,42px);color:#F5F0E8;font-weight:700">7+</div><div style="font-size:12px;color:rgba(245,240,232,0.85);margin-top:8px;letter-spacing:0.3px">World-class attractions nearby</div></div>
+    <div style="display: none"><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.5vw,42px);color:#F5F0E8;font-weight:700">Year</div><div style="font-size:12px;color:rgba(245,240,232,0.85);margin-top:8px;letter-spacing:0.3px">Round signature events</div></div>
+  </div>
+</section>
+
+<section style="padding:96px clamp(20px,5vw,80px);background:#FAF8F4">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:72px;align-items:center">
+    <div>
+      <p style="font-size:17px;line-height:1.8;color:#5C4A3A;margin:0 0 22px">In the heart of downtown Dallas, the West End Historic District stands as one of the city's most iconic and vibrant destinations. With its red-brick streets, preserved 19th-century architecture, and energetic atmosphere, the West End blends rich history with modern experiences.</p>
+      <p style="font-size:17px;line-height:1.8;color:#5C4A3A;margin:0 0 32px">Originally developed in the late 1800s as a trading hub fueled by the arrival of the railroad, those same historic warehouses have been transformed into restaurants, bars, and entertainment venues — giving the area a character that feels both nostalgic and alive.</p>
+      <a onClick="{{ goHistory }}" href="javascript:void(0)" style="display:inline-block;padding:15px 32px;background:#C8391A;color:#F5F0E8;font-size:14px;font-weight:600;letter-spacing:0.4px;border-radius:2px">Read the Story</a>
+    </div>
+    <div style="position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;background-image:linear-gradient(160deg,rgba(26,20,16,0.3),rgba(139,115,85,0.2)),url('uploads/Image_maf8demaf8demaf8-compressed-sm.webp');background-size:cover;background-position:center">
+      <div style="position:absolute;left:24px;bottom:22px;font-size:12px;letter-spacing:1.5px;color:#F5F0E8;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,0.6)">Downtown Dallas, TX</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#1A1410;padding:96px clamp(20px,5vw,80px)">
+  <div style="max-width:1280px;margin:0 auto">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,4vw,46px);color:#F5F0E8;font-weight:700;margin:0 0 12px;max-width:700px">One District, <em style="color:#C4A97E;font-style:italic">Endless Experiences</em></h2>
+    <p style="font-size:16px;color:rgba(245,240,232,0.65);max-width:620px;margin:0 0 52px;line-height:1.6">From the first step through the iconic brick arch to planning your return — every moment in the West End tells a story.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 16px">
+      <div onClick="{{ goHistory }}" style="cursor:pointer;padding:38px 28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(150deg,rgba(0,0,0,0.72),rgba(0,0,0,0.5)),url('uploads/1-discover-sm.webp');background-size:cover;background-position:center" style-hover="transform:scale(1.02)">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:rgba(245,240,232,0.85)">01</div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#F5F0E8;font-weight:600;margin-bottom:10px">Discover</div>
+          <p style="font-size:14px;line-height:1.6;color:rgba(245,240,232,0.75);margin:0">Walk streets where Dallas began. 19th-century warehouses turned into living landmarks.</p>
+        </div>
+      </div>
+      <div onClick="{{ goEvents }}" style="cursor:pointer;padding:38px 28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(150deg,rgba(0,0,0,0.72),rgba(0,0,0,0.5)),url('uploads/2-celebrate-sm.webp');background-size:cover;background-position:center">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:rgba(245,240,232,0.85)">02</div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#F5F0E8;font-weight:600;margin-bottom:10px">Celebrate</div>
+          <p style="font-size:14px;line-height:1.6;color:rgba(245,240,232,0.75);margin:0">Margarita Fest, Zombie Crawl, Texas-OU Weekend — a district that knows how to celebrate.</p>
+        </div>
+      </div>
+      <div onClick="{{ goDining }}" style="cursor:pointer;padding:38px 28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(150deg,rgba(0,0,0,0.72),rgba(0,0,0,0.5)),url('uploads/3-taste-sm.webp');background-size:cover;background-position:center">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:rgba(245,240,232,0.85)">03</div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#F5F0E8;font-weight:600;margin-bottom:10px">Taste</div>
+          <p style="font-size:14px;line-height:1.6;color:rgba(245,240,232,0.75);margin:0">Award-winning steakhouse, Mexican cuisine, authentic Texas BBQ — all on N Market St.</p>
+        </div>
+      </div>
+      <div onClick="{{ goVisit }}" style="cursor:pointer;padding:38px 28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(150deg,rgba(0,0,0,0.72),rgba(0,0,0,0.5)),url('uploads/4-plan-sm.webp');background-size:cover;background-position:center">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:rgba(245,240,232,0.85)">04</div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#F5F0E8;font-weight:600;margin-bottom:10px">Plan</div>
+          <p style="font-size:14px;line-height:1.6;color:rgba(245,240,232,0.75);margin:0">Hotels minutes away. World-class attractions at your doorstep. Your Dallas trip starts here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:96px clamp(20px,5vw,80px);background:#FAF8F4">
+  <div style="max-width:1280px;margin:0 auto">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,42px);color:#1A1410;font-weight:700;margin:0 0 48px;text-align:center">A District That Knows How to <em style="color:#C8391A;font-style:italic">Celebrate</em></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px">
+      <div style="background:#F5F0E8;border-radius:2px;overflow:hidden">
+        <div style="width:100%;aspect-ratio:16/10;background-image:url('uploads/A7403644-compressed-sm.webp');background-size:cover;background-position:center"></div>
+        <div style="padding:34px">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C8391A;font-weight:600;margin-bottom:14px">Labor Day Weekend</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:23px;color:#1A1410;font-weight:600;margin-bottom:12px">Margarita Fest</div>
+        <p style="font-size:14.5px;line-height:1.7;color:#5C4A3A;margin:0">Live music, dance performances, tastings, and a vibrant social atmosphere that turns the streets of the West End into a full-scale party.</p>
+        </div>
+      </div>
+      <div style="background:#F5F0E8;border-radius:2px;overflow:hidden">
+        <div style="width:100%;aspect-ratio:16/10;background-image:url('uploads/IMG_5189-compressed-sm.webp');background-size:cover;background-position:center"></div>
+        <div style="padding:34px">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C8391A;font-weight:600;margin-bottom:14px">Halloween Season</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:23px;color:#1A1410;font-weight:600;margin-bottom:12px">Zombie Crawl</div>
+        <p style="font-size:14.5px;line-height:1.7;color:#5C4A3A;margin:0">Costumes, live DJs, pub crawls, and themed entertainment across multiple venues. One of the most anticipated events of the year.</p>
+        </div>
+      </div>
+      <div style="background:#F5F0E8;border-radius:2px;overflow:hidden">
+        <div style="width:100%;aspect-ratio:16/10;background-image:url('uploads/DJI_20250601192244_0102_D-compressed-sm.webp');background-size:cover;background-position:center"></div>
+        <div style="padding:34px">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C8391A;font-weight:600;margin-bottom:14px">Annual Culinary Festival</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:23px;color:#1A1410;font-weight:600;margin-bottom:12px">Taste of West End</div>
+        <p style="font-size:14.5px;line-height:1.7;color:#5C4A3A;margin:0">A culinary showcase where visitors explore dishes from local restaurants, paired with live entertainment and a festival atmosphere.</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:44px">
+      <a onClick="{{ goEvents }}" href="javascript:void(0)" style="font-size:13px;font-weight:600;letter-spacing:0.4px;color:#C8391A;border-bottom:1px solid #C8391A;padding-bottom:3px">See All Signature Events →</a>
+    </div>
+  </div>
+</section>
+
+<section style="background:#EDE6D6;padding:96px clamp(20px,5vw,80px)">
+  <div style="max-width:1280px;margin:0 auto">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,42px);color:#1A1410;font-weight:700;margin:0 0 48px">Six Must-Visit Restaurants</h2>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:16px">
+      <div onClick="{{ goDining }}" style="cursor: pointer; position: relative; min-height: 420px; padding: 40px; display: flex; flex-direction: column; justify-content: flex-end; background-image:linear-gradient(160deg,rgba(0,0,0,0.75),rgba(0,0,0,0.55)),url('uploads/the-liam-steakhouse-sm.webp');background-size:cover;background-position:center;color:#F5F0E8">
+        <div style="display:inline-block;font-size:11px;letter-spacing:1px;color:#C4A97E;border:1px solid rgba(196,169,126,0.5);padding:6px 12px;border-radius:2px;margin-bottom:20px;width:fit-content">★ Best Steakhouse Dallas 2025</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;font-weight:700;margin-bottom:8px">The Liam's Steakhouse</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-style:italic;font-size:16px;color:#C4A97E;margin-bottom:14px">Where Elegance Meets Flavor</div>
+        <p style="font-size:14.5px;line-height:1.7;color:rgba(245,240,232,0.8);margin:0 0 14px;max-width:440px">Premium cuts, fresh seafood, and expertly crafted cocktails.</p>
+        <div style="font-size:12px;color:#C4A97E">Happy Hour Mon–Fri · 11am–4pm</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div onClick="{{ goDining }}" style="cursor:pointer;padding:26px;min-height:209px;display:flex;flex-direction:column;justify-content:space-between;color:#F5F0E8;background-image:linear-gradient(180deg,rgba(0,0,0,0.5),rgba(0,0,0,0.88)),url('uploads/rj-mexican-cuisine-sm.webp');background-size:cover;background-position:center">
+          <div style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#C4A97E">Mexican Cuisine</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#F5F0E8;font-weight:600">RJ Mexican Cuisine</div>
+        </div>
+        <div onClick="{{ goDining }}" style="cursor:pointer;padding:26px;min-height:209px;display:flex;flex-direction:column;justify-content:space-between;color:#F5F0E8;background-image:linear-gradient(180deg,rgba(0,0,0,0.5),rgba(0,0,0,0.88)),url('uploads/3eleven-kitchen-sm.webp');background-size:cover;background-position:center">
+          <div style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#C4A97E">Modern American</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#F5F0E8;font-weight:600">3Eleven Kitchen &amp; Cocktails</div>
+        </div>
+        <div onClick="{{ goDining }}" style="cursor:pointer;padding:26px;min-height:209px;display:flex;flex-direction:column;justify-content:space-between;color:#F5F0E8;background-image:linear-gradient(180deg,rgba(0,0,0,0.5),rgba(0,0,0,0.88)),url('uploads/moaks-family-sm.webp');background-size:cover;background-position:center">
+          <div style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#C4A97E">Texas BBQ</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#F5F0E8;font-weight:600">Moak's Family Texas BBQ</div>
+        </div>
+        <div onClick="{{ goDining }}" style="cursor:pointer;padding:26px;min-height:209px;display:flex;flex-direction:column;justify-content:space-between;color:#F5F0E8;background-image:linear-gradient(180deg,rgba(0,0,0,0.5),rgba(0,0,0,0.88)),url('uploads/chets-dallas-sm.webp');background-size:cover;background-position:center">
+          <div style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#C4A97E">Irish-American</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#F5F0E8;font-weight:600">Chet's Dallas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:96px clamp(20px,5vw,80px);background:#FAF8F4">
+  <div style="max-width:1280px;margin:0 auto">
+    <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: clamp(28px,3.6vw,42px); color: #1A1410; font-weight: 700; margin: 0 0 12px; text-align: center">World-Class Destinations at Your Doorstep</h2>
+    <p style="font-size: 16px; color: #5C4A3A; max-width: 480px; margin: 0 0 48px; line-height: 1.6; margin-right: auto; margin-left: auto; text-align: center">The West End's location makes it unmatched — steps from Dallas's most iconic landmarks.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px">
+      <div onClick="{{ goAttractions }}" style="cursor:pointer;padding:26px 20px;border-radius:2px;text-align:center;color:#F5F0E8;background-image:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.8)),url('uploads/dallas-world-aquarium-compressed-sm.webp');background-size:cover;background-position:center">
+        <div style="font-size:12.5px;color:#C4A97E;font-weight:600;margin-bottom:6px">5 min walk</div>
+        <div style="font-size:14px;color:#F5F0E8;font-weight:600">The Dallas World Aquarium Attractions</div>
+      </div>
+      <div onClick="{{ goAttractions }}" style="cursor:pointer;padding:26px 20px;border-radius:2px;text-align:center;color:#F5F0E8;background-image:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.8)),url('uploads/holocaust-human-rights-museum-compressed-sm.webp');background-size:cover;background-position:center">
+        <div style="font-size:12.5px;color:#C4A97E;font-weight:600;margin-bottom:6px">2 min walk</div>
+        <div style="font-size:14px;color:#F5F0E8;font-weight:600">Holocaust &amp; Human Rights Museum</div>
+      </div>
+      <div onClick="{{ goAttractions }}" style="cursor:pointer;padding:26px 20px;border-radius:2px;text-align:center;color:#F5F0E8;background-image:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.8)),url('uploads/sixth-floor-museum-sm.webp');background-size:cover;background-position:center">
+        <div style="font-size:11px;color:#C4A97E;font-weight:600;margin-bottom:6px">3 min walk</div>
+        <div style="font-size:14px;color:#F5F0E8;font-weight:600">Sixth Floor Museum at Dealey Plaza</div>
+      </div>
+      <div onClick="{{ goAttractions }}" style="cursor:pointer;padding:26px 20px;border-radius:2px;text-align:center;color:#F5F0E8;background-image:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.75)),url('uploads/reunion-tower-compressed-sm.webp');background-size:cover;background-position:center">
+        <div style="font-size:12.5px;color:#C4A97E;font-weight:600;margin-bottom:6px">15 min walk</div>
+        <div style="font-size:14px;color:#F5F0E8;font-weight:600">Reunion Tower: Experience Dallas From The Sky</div>
+      </div>
+      <div onClick="{{ goAttractions }}" style="cursor:pointer;padding:26px 20px;border-radius:2px;text-align:center;color:#F5F0E8;background-image:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.8)),url('uploads/perot-museum-of-nature-compressed-sm.webp');background-size:cover;background-position:center">
+        <div style="font-size:12.5px;color:#C4A97E;font-weight:600;margin-bottom:6px">9 min walk</div>
+        <div style="font-size:14px;color:#F5F0E8;font-weight:600">Perot Museum of Nature &amp; Science</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section style="padding:96px clamp(20px,5vw,80px);background:#EDE6D6">
+  <div style="max-width:900px;margin:0 auto;text-align:center">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,42px);color:#1A1410;font-weight:700;margin:0 0 14px">Find Your Way Around</h2>
+    <p style="font-size:16px;color:#5C4A3A;margin:0 0 40px">Restaurants, attractions, hotels, and points of interest — all within a few blocks.</p>
+    <div onClick="{{ openMap }}" style="cursor:zoom-in;position:relative;border-radius:4px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.15)">
+      <img src="uploads/map-sm.webp" alt="West End Historic District Map" style="width:100%;height:auto;display:block">
+      <div style="position:absolute;right:16px;bottom:16px;background:rgba(26,20,16,0.85);color:#F5F0E8;font-size:12px;font-weight:600;padding:9px 16px;border-radius:20px;letter-spacing:0.3px">Click to Expand ⤢</div>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{ mapOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeMap }}" style="position:fixed;inset:0;z-index:300;background:rgba(10,7,5,0.9);display:flex;align-items:center;justify-content:center;padding:40px;animation:fadeIn 0.2s ease both">
+    <img src="uploads/map-sm.webp" alt="West End Historic District Map" onClick="{{ stopPropagation }}" style="max-width:min(90vw,900px);max-height:90vh;width:100%;height:auto;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,0.5)">
+    <div onClick="{{ closeMap }}" style="position:absolute;top:24px;right:28px;color:#F5F0E8;font-size:32px;cursor:pointer;line-height:1">×</div>
+  </div>
+</sc-if>
+
+<section style="background:#C8391A;padding:80px clamp(20px,5vw,80px);text-align:center">
+  <div style="max-width: 520px; margin: 0 auto">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,42px);color:#F5F0E8;font-weight:700;margin:0 0 18px">Your Visit to <em style="font-style:italic;color:#1A1410">Dallas</em> Starts Here</h2>
+    <p style="font-size:16px;line-height:1.7;color:rgba(245,240,232,0.9);margin:0 0 34px">Hotels within walking distance. Maps, directions, parking, and everything you need for an unforgettable West End experience.</p>
+    <a onClick="{{ goVisit }}" href="javascript:void(0)" style="display:inline-block;padding:17px 36px;background:#1A1410;color:#F5F0E8;font-size:14px;font-weight:600;border-radius:2px">Plan Your Visit</a>
+  </div>
+</section>
+
+</main>
+</sc-if>
+
+<sc-if value="{{ isHistory }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="History">
+
+<section style="position:relative;overflow:hidden;padding:150px clamp(20px,5vw,80px) 90px;background-image:linear-gradient(160deg,rgba(26,20,16,0.82),rgba(44,31,22,0.7) 60%,rgba(26,20,16,0.88)),url('uploads/r-k-h1n7o0yb0sE-unsplash-compressed-sm.webp');background-size:cover;background-position:center">
+  <div style="max-width:1280px;margin:0 auto;position:relative;z-index:1">
+    <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#C4A97E;margin-bottom:22px">History &amp; Identity</div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,6vw,74px);color:#F5F0E8;font-weight:700;margin:0 0 24px">Where <em style="font-style:italic;color:#C4A97E">Dallas Began</em></h1>
+    <p style="font-size:17px;line-height:1.7;color:rgba(245,240,232,0.75);max-width:680px;margin:0">Red-brick streets, preserved 19th-century warehouses, and a character that is both nostalgic and alive. This is where the city's story started.</p>
+  </div>
+</section>
+
+<section style="padding:96px clamp(20px,5vw,80px);background:#FAF8F4">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:0.8fr 2fr;gap:72px;align-items:start">
+    <div style="{{ historyQuoteStyle }}">
+      <p style="font-family:'Bebas Neue',sans-serif;font-style:italic;font-size:19px;line-height:1.6;color:#1A1410;margin:0 0 16px">"Those same historic warehouses have been transformed into restaurants, bars, and entertainment venues — giving the area a unique character that feels both nostalgic and alive."</p>
+      <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#9E8775">Dallas West End Historic District</div>
+    </div>
+    <div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3.2vw,36px);color:#1A1410;font-weight:700;margin:0 0 28px;line-height:1.25">Where History Meets Culture, Flavor, and Unforgettable Experiences</h2>
+      <p style="font-size:17px;line-height:1.85;color:#5C4A3A;margin:0 0 26px">
+        In the heart of downtown Dallas, the West End Historic District stands as one of the city's most iconic and vibrant destinations. With its red-brick streets, preserved 19th-century architecture, and energetic atmosphere, the West End blends rich history with modern experiences — making it a must-visit for locals and visitors alike.
+      </p>
+      <p style="font-size:17px;line-height:1.85;color:#5C4A3A;margin:0 0 40px">Originally developed in the late 1800s as a trading hub fueled by the arrival of the railroad, the district quickly became a center for commerce and industry. Warehouses, depots, and industrial buildings rose along what would become N Market Street and the surrounding grid — a testament to Dallas's early ambition as a growing railroad crossroads in Texas.</p>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.8vw,32px);color:#1A1410;font-weight:700;margin:0 0 22px">From Warehouses to Cultural Landmark</h2>
+      <p style="font-size:17px;line-height:1.85;color:#5C4A3A;margin:0 0 24px">Today, those same historic warehouses have been transformed into restaurants, bars, and entertainment venues, giving the area a unique character that feels both nostalgic and alive. The preserved brick exteriors and cast-iron facades tell a story that no new construction can replicate — they are the physical memory of a city that built itself from the ground up.</p>
+      <p style="font-size:17px;line-height:1.85;color:#5C4A3A;margin:0 0 40px">Walking through the West End is to walk through layers of time. The iconic brick arch at the entrance to the district — illuminated with neon at night — has become one of the most photographed landmarks in Dallas, a symbol of a neighborhood that honors its past while embracing what's next.</p>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.8vw,32px);color:#1A1410;font-weight:700;margin:0 0 22px">A District with Character</h2>
+      <p style="font-size:17px;line-height:1.85;color:#5C4A3A;margin:0 0 24px">What makes the West End unique isn't just its architecture — it's the energy. A district where a morning walk past 19th-century facades leads to an afternoon at a world-class aquarium, a history museum using holographic technology to connect visitors with Holocaust survivors, and an evening at one of Dallas's most celebrated steakhouses.</p>
+      <p style="font-size:17px;line-height:1.85;color:#5C4A3A;margin:0">The West End is not a museum. It is a living, breathing neighborhood — one that has reinvented itself not by erasing the past, but by building on top of it, respecting it, and inviting visitors to be part of its ongoing story.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#1A1410;padding:96px clamp(20px,5vw,80px)">
+  <div style="max-width:1000px;margin:0 auto">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,42px);color:#F5F0E8;font-weight:700;margin:0 0 60px;text-align:center">The West End Through the Years</h2>
+    <div style="display:flex;flex-direction:column;gap:2px;position:relative">
+      <div style="position:absolute;left:50%;top:10px;bottom:10px;width:2px;background:rgba(196,169,126,0.35);transform:translateX(-50%);z-index:0"></div>
+      <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:center;position:relative;z-index:1">
+        <div style="text-align:right;padding:24px 32px 24px 0"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#C4A97E;font-weight:700;margin-bottom:8px">1840s</div><div style="font-size:15px;color:#F5F0E8;font-weight:600;margin-bottom:8px">Dallas is Founded</div><p style="font-size:13.5px;line-height:1.6;color:rgba(245,240,232,0.65);margin:0">John Neely Bryan establishes a trading post at the Trinity River bend. The area that will become the West End starts as the city's commercial center.</p></div>
+        <div style="display:flex;justify-content:center"><div style="width:10px;height:10px;border-radius:50%;background:#C8391A"></div></div>
+        <div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:center">
+        <div></div>
+        <div style="display:flex;justify-content:center"><div style="width:10px;height:10px;border-radius:50%;background:#C8391A"></div></div>
+        <div style="padding:24px 0 24px 32px"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#C4A97E;font-weight:700;margin-bottom:8px">1872</div><div style="font-size:15px;color:#F5F0E8;font-weight:600;margin-bottom:8px">The Railroad Arrives</div><p style="font-size:13.5px;line-height:1.6;color:rgba(245,240,232,0.65);margin:0">The Houston &amp; Texas Central Railroad reaches Dallas, transforming the western edge of downtown into a major industrial and trading hub. Warehouses multiply rapidly.</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:center">
+        <div style="text-align:right;padding:24px 32px 24px 0"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#C4A97E;font-weight:700;margin-bottom:8px">Late 1800s</div><div style="font-size:15px;color:#F5F0E8;font-weight:600;margin-bottom:8px">Industrial Boom</div><p style="font-size:13.5px;line-height:1.6;color:rgba(245,240,232,0.65);margin:0">The West End becomes the commercial heart of Dallas — wholesale distributors, cotton merchants, and industrial businesses fill the brick warehouses lining N Market Street.</p></div>
+        <div style="display:flex;justify-content:center"><div style="width:10px;height:10px;border-radius:50%;background:#C8391A"></div></div>
+        <div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:center">
+        <div></div>
+        <div style="display:flex;justify-content:center"><div style="width:10px;height:10px;border-radius:50%;background:#C8391A"></div></div>
+        <div style="padding:24px 0 24px 32px"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#C4A97E;font-weight:700;margin-bottom:8px">1963</div><div style="font-size:15px;color:#F5F0E8;font-weight:600;margin-bottom:8px">Kennedy Assassination</div><p style="font-size:13.5px;line-height:1.6;color:rgba(245,240,232,0.65);margin:0">President John F. Kennedy is assassinated at Dealey Plaza, steps from the West End. The Sixth Floor Museum would later preserve this pivotal history.</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:center">
+        <div style="text-align:right;padding:24px 32px 24px 0"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#C4A97E;font-weight:700;margin-bottom:8px">1980s</div><div style="font-size:15px;color:#F5F0E8;font-weight:600;margin-bottom:8px">Revitalization Begins</div><p style="font-size:13.5px;line-height:1.6;color:rgba(245,240,232,0.65);margin:0">The West End undergoes a major transformation — historic warehouses converted into restaurants, shops, and entertainment venues. The district is designated a historic area.</p></div>
+        <div style="display:flex;justify-content:center"><div style="width:10px;height:10px;border-radius:50%;background:#C8391A"></div></div>
+        <div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:center">
+        <div></div>
+        <div style="display:flex;justify-content:center"><div style="width:10px;height:10px;border-radius:50%;background:#C8391A"></div></div>
+        <div style="padding:24px 0 24px 32px"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#C4A97E;font-weight:700;margin-bottom:8px">2001</div><div style="font-size:15px;color:#F5F0E8;font-weight:600;margin-bottom:8px">American Airlines Center Opens</div><p style="font-size:13.5px;line-height:1.6;color:rgba(245,240,232,0.65);margin:0">Home of the Mavericks and Stars, opening minutes from the West End — cementing the district's role as a premier sports and entertainment destination.</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:center">
+        <div style="text-align:right;padding:24px 32px 24px 0"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#C4A97E;font-weight:700;margin-bottom:8px">Today</div><div style="font-size:15px;color:#F5F0E8;font-weight:600;margin-bottom:8px">A Living Historic District</div><p style="font-size:13.5px;line-height:1.6;color:rgba(245,240,232,0.65);margin:0">Award-winning restaurants, world-class museums, signature events, and 19th-century architecture — the West End is more alive than ever.</p></div>
+        <div style="display:flex;justify-content:center"><div style="width:10px;height:10px;border-radius:50%;background:#C8391A"></div></div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#EDE6D6;padding:96px clamp(20px,5vw,80px)">
+  <div style="max-width:1280px;margin:0 auto">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,42px);color:#1A1410;font-weight:700;margin:0 0 52px;text-align:center">Three Things That Make This District Unlike Any Other</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px">
+      <div><div style="font-family:'Bebas Neue',sans-serif;font-size:15px;color:#C8391A;font-weight:700;margin-bottom:16px">01</div><div style="font-family:'Bebas Neue',sans-serif;font-size:21px;color:#1A1410;font-weight:600;margin-bottom:14px">Preserved Architecture</div><p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0">The red-brick warehouses, cast-iron facades, and tree-lined streets are irreplaceable. No other neighborhood in Dallas carries this visual identity — a direct, unbroken line to the city's industrial origins.</p></div>
+      <div><div style="font-family:'Bebas Neue',sans-serif;font-size:15px;color:#C8391A;font-weight:700;margin-bottom:16px">02</div><div style="font-family:'Bebas Neue',sans-serif;font-size:21px;color:#1A1410;font-weight:600;margin-bottom:14px">Cultural Density</div><p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0">Within walking distance: the Holocaust Museum, Dallas World Aquarium, JFK Memorial, and Perot Museum. Nowhere in Dallas concentrates so much cultural significance in so few blocks.</p></div>
+      <div><div style="font-family:'Bebas Neue',sans-serif;font-size:15px;color:#C8391A;font-weight:700;margin-bottom:16px">03</div><div style="font-family:'Bebas Neue',sans-serif;font-size:21px;color:#1A1410;font-weight:600;margin-bottom:14px">Living Community</div><p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0">The West End isn't a preserved relic — it's a neighborhood residents and visitors choose every day. Award-winning restaurants, year-round events, and an energy that draws people back again and again.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+</sc-if>
+
+<sc-if value="{{ isEvents }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Events">
+
+<section style="background:linear-gradient(160deg,#1A1410,#2C1F16 60%,#1A1410);padding:150px clamp(20px,5vw,80px) 90px">
+  <div style="max-width:1280px;margin:0 auto">
+    <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#C4A97E;margin-bottom:22px">Signature Events</div>
+    <h1 style="font-family: 'Bebas Neue',sans-serif; font-size: clamp(38px,6vw,74px); color: #F5F0E8; font-weight: 700; margin: 0 0 24px; max-width: 600px">A District That Knows How to <em style="font-style:italic;color:#C4A97E">Celebrate</em></h1>
+    <p style="font-size: 17px; line-height: 1.7; color: rgba(245,240,232,0.75); max-width: 620px; margin: 0">Throughout the year, the West End Historic District transforms into a hub of energy with large-scale events that bring together food, music, and community.</p>
+  </div>
+</section>
+
+<section style="background:#FAF8F4">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:480px">
+    <div style="padding:80px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center">
+      <img src="uploads/logo-margarita-fest-2cddb52a.png" alt="Margarita Fest logo" style="width:140px;height:auto;margin-bottom:18px">
+      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C8391A;font-weight:600;margin-bottom:16px">Labor Day Weekend</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.4vw,40px);color:#1A1410;font-weight:700;margin:0 0 20px">Margarita Fest</h2>
+      <p style="font-size:15.5px;line-height:1.75;color:#5C4A3A;margin:0 0 18px">One of the most vibrant events the West End puts on — a full-scale street party that takes over the historic district with energy, flavor, and live performances. Guests enjoy live music, dance performances, tastings, and a vibrant social atmosphere that turns the streets into an unforgettable party.</p>
+      <p style="font-size:15.5px;line-height:1.75;color:#5C4A3A;margin:0 0 26px">Local restaurants and bars open their doors to offer samplings, specialty margaritas, and the kind of spirit that only the West End can deliver.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span style="font-size:11.5px;padding:7px 14px;background:#EDE6D6;color:#5C4A3A;border-radius:20px">Live Music</span>
+        <span style="font-size:11.5px;padding:7px 14px;background:#EDE6D6;color:#5C4A3A;border-radius:20px">Dance Performances</span>
+        <span style="font-size:11.5px;padding:7px 14px;background:#EDE6D6;color:#5C4A3A;border-radius:20px">Tastings</span>
+        <span style="font-size:11.5px;padding:7px 14px;background:#EDE6D6;color:#5C4A3A;border-radius:20px">Street Party</span>
+      </div>
+    </div>
+    <div style="position:relative;overflow:hidden">
+      <sc-for list="{{ margaritaSlides }}" as="slide" hint-placeholder-count="1">
+        <div style="{{ slide.style }}"></div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="background:#FAF8F4">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:480px">
+    <div style="position:relative;overflow:hidden;order:1">
+      <sc-for list="{{ tasteSlides }}" as="slide" hint-placeholder-count="1">
+        <div style="{{ slide.style }}"></div>
+      </sc-for>
+    </div>
+    <div style="padding:80px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center;order:2">
+      <img src="uploads/logo-taste-of-west-end-33e90e58.png" alt="Taste of West End logo" style="width:140px;height:auto;margin-bottom:18px">
+      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C8391A;font-weight:600;margin-bottom:16px">Annual Culinary Festival</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.4vw,40px);color:#1A1410;font-weight:700;margin:0 0 20px">Taste of West End</h2>
+      <p style="font-size:15.5px;line-height:1.75;color:#5C4A3A;margin:0 0 26px">A culinary showcase where visitors can explore a variety of dishes from local restaurants, paired with live entertainment and a festival-style experience. It's one of the best ways to discover the flavors that define the district — all in one place, one afternoon.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span style="font-size:11.5px;padding:7px 14px;background:#EDE6D6;color:#5C4A3A;border-radius:20px">Culinary Tastings</span>
+        <span style="font-size:11.5px;padding:7px 14px;background:#EDE6D6;color:#5C4A3A;border-radius:20px">Live Entertainment</span>
+        <span style="font-size:11.5px;padding:7px 14px;background:#EDE6D6;color:#5C4A3A;border-radius:20px">Local Restaurants</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#1A1410">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:480px">
+    <div style="padding:80px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center">
+      <img src="uploads/logo-zombie-crawl-89012318.png" alt="Zombie Crawl logo" style="width:140px;height:auto;margin-bottom:18px">
+      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C4A97E;font-weight:600;margin-bottom:16px">Halloween Season</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.4vw,40px);color:#F5F0E8;font-weight:700;margin:0 0 20px">Zombie Crawl</h2>
+      <p style="font-size:15.5px;line-height:1.75;color:rgba(245,240,232,0.75);margin:0 0 26px">One of the most anticipated events of the year — where the streets fill with costumes, live DJs, pub crawls, and themed entertainment. This Halloween-inspired event blends nightlife with immersive fun across multiple venues in the district.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span style="font-size:11.5px;padding:7px 14px;background:rgba(245,240,232,0.1);color:#F5F0E8;border-radius:20px">Costumes</span>
+        <span style="font-size:11.5px;padding:7px 14px;background:rgba(245,240,232,0.1);color:#F5F0E8;border-radius:20px">Live DJs</span>
+        <span style="font-size:11.5px;padding:7px 14px;background:rgba(245,240,232,0.1);color:#F5F0E8;border-radius:20px">Pub Crawl</span>
+        <span style="font-size:11.5px;padding:7px 14px;background:rgba(245,240,232,0.1);color:#F5F0E8;border-radius:20px">Multiple Venues</span>
+      </div>
+    </div>
+    <div style="position:relative;overflow:hidden">
+      <sc-for list="{{ zombieSlides }}" as="slide" hint-placeholder-count="1">
+        <div style="{{ slide.style }}"></div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="background:#1A1410">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:480px">
+    <div style="position:relative;overflow:hidden;order:1">
+      <sc-for list="{{ texasOuSlides }}" as="slide" hint-placeholder-count="1">
+        <div style="{{ slide.style }}"></div>
+      </sc-for>
+    </div>
+    <div style="padding:80px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center;order:2">
+      <img src="uploads/logo-texas-ou-weekend-26ecdaf9.png" alt="Texas-OU Weekend logo" style="width:170px;height:auto;margin-bottom:18px">
+      <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C4A97E;font-weight:600;margin-bottom:16px">October · Cotton Bowl Weekend</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.4vw,40px);color:#F5F0E8;font-weight:700;margin:0 0 20px">Texas-OU Weekend</h2>
+      <p style="font-size:15.5px;line-height:1.75;color:rgba(245,240,232,0.75);margin:0 0 18px">The historic Red River Showdown between the Texas Longhorns and the Oklahoma Sooners — one of college football's greatest rivalries — draws thousands of fans in burnt orange and crimson to Dallas every October.</p>
+      <p style="font-size:15.5px;line-height:1.75;color:rgba(245,240,232,0.75);margin:0 0 26px">The West End becomes the city's premier pre- and post-game destination, with bars and restaurants packed with fans from both sides celebrating in the heart of the historic district.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span style="font-size:11.5px;padding:7px 14px;background:rgba(245,240,232,0.1);color:#F5F0E8;border-radius:20px">College Football</span>
+        <span style="font-size:11.5px;padding:7px 14px;background:rgba(245,240,232,0.1);color:#F5F0E8;border-radius:20px">Game Watch Parties</span>
+        <span style="font-size:11.5px;padding:7px 14px;background:rgba(245,240,232,0.1);color:#F5F0E8;border-radius:20px">Fan Celebrations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#2C1F16;padding:96px clamp(20px,5vw,80px)">
+  <div style="max-width:1280px;margin:0 auto">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,42px);color:#F5F0E8;font-weight:700;margin:0 0 52px;text-align:center">Celebrate Every Moment in the West End</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+      <div style="background:#1A1410;border-radius:2px;overflow:hidden"><div style="width:100%;aspect-ratio:1/1;background-image:url('uploads/5-de-mayo-compressed-sm.webp');background-size:cover;background-position:center"></div><div style="padding:24px 30px 30px"><div style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#F5F0E8;font-weight:600;margin-bottom:10px">Cinco de Mayo</div><p style="font-size:13.5px;line-height:1.7;color:rgba(245,240,232,0.65);margin:0">Delicious bites, talent performances, family-friendly fun, and live music. Dallas is the perfect setting for vibrant Cinco de Mayo celebrations.</p></div></div>
+      <div style="background:#1A1410;border-radius:2px;overflow:hidden"><div style="width:100%;aspect-ratio:1/1;background-image:url('uploads/mothers-day-compressed-sm.webp');background-size:cover;background-position:center"></div><div style="padding:24px 30px 30px"><div style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#F5F0E8;font-weight:600;margin-bottom:10px">Mother's Day</div><p style="font-size:13.5px;line-height:1.7;color:rgba(245,240,232,0.65);margin:0">The West End is blessed with countless restaurants for the perfect Mother's Day brunch, lunch, or dinner. Specially curated menus across the district.</p></div></div>
+      <div style="background:#1A1410;border-radius:2px;overflow:hidden"><div style="width:100%;aspect-ratio:1/1;background-image:url('uploads/fathers-day-compressed-sm.webp');background-size:cover;background-position:center"></div><div style="padding:24px 30px 30px"><div style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#F5F0E8;font-weight:600;margin-bottom:10px">Father's Day</div><p style="font-size:13.5px;line-height:1.7;color:rgba(245,240,232,0.65);margin:0">Specialized dining and nearby attractions. Curated Father's Day weekend menus at local favorites — from premium steakhouses to authentic Texas BBQ.</p></div></div>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:#EDE6D6;padding:96px clamp(20px,5vw,80px)">
+  <div style="max-width:900px;margin:0 auto">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,42px);color:#1A1410;font-weight:700;margin:0 0 48px;text-align:center">Annual Events Calendar</h2>
+    <div style="display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:100px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid rgba(26,20,16,0.1)"><div style="font-family:'Bebas Neue',sans-serif;color:#C8391A;font-weight:700;font-size:14px">May</div><div><div style="font-size:15px;color:#1A1410;font-weight:600;margin-bottom:4px">Cinco de Mayo</div><div style="font-size:13.5px;color:#5C4A3A">Festivities, live music, talent performances, and culinary celebrations throughout the district.</div></div></div>
+      <div style="display:grid;grid-template-columns:100px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid rgba(26,20,16,0.1)"><div style="font-family:'Bebas Neue',sans-serif;color:#C8391A;font-weight:700;font-size:14px">May</div><div><div style="font-size:15px;color:#1A1410;font-weight:600;margin-bottom:4px">Mother's Day</div><div style="font-size:13.5px;color:#5C4A3A">Curated brunch, lunch, and dinner menus across all West End restaurants.</div></div></div>
+      <div style="display:grid;grid-template-columns:100px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid rgba(26,20,16,0.1)"><div style="font-family:'Bebas Neue',sans-serif;color:#C8391A;font-weight:700;font-size:14px">June</div><div><div style="font-size:15px;color:#1A1410;font-weight:600;margin-bottom:4px">Father's Day</div><div style="font-size:13.5px;color:#5C4A3A">Specialized dining menus and curated experiences at local favorites.</div></div></div>
+
+      <div style="display:grid;grid-template-columns:100px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid rgba(26,20,16,0.1)"><div style="font-family:'Bebas Neue',sans-serif;color:#C8391A;font-weight:700;font-size:14px">Summer</div><div><div style="font-size:15px;color:#1A1410;font-weight:600;margin-bottom:4px">Taste of West End</div><div style="font-size:13.5px;color:#5C4A3A">Annual culinary showcase featuring tastings from all West End restaurants and live entertainment.</div></div></div>
+      <div style="display:grid;grid-template-columns:100px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid rgba(26,20,16,0.1)"><div style="font-family:'Bebas Neue',sans-serif;color:#C8391A;font-weight:700;font-size:14px">September</div><div><div style="font-size:15px;color:#1A1410;font-weight:600;margin-bottom:4px">Margarita Fest</div><div style="font-size:13.5px;color:#5C4A3A">Labor Day Weekend street festival with live music, dance performances, and tastings.</div></div></div>
+      <div style="display:grid;grid-template-columns:100px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid rgba(26,20,16,0.1)"><div style="font-family:'Bebas Neue',sans-serif;color:#C8391A;font-weight:700;font-size:14px">October</div><div><div style="font-size:15px;color:#1A1410;font-weight:600;margin-bottom:4px">Texas-OU Weekend</div><div style="font-size:13.5px;color:#5C4A3A">The Red River Showdown weekend — game watches, pep rallies, and fan celebrations district-wide.</div></div></div>
+      <div style="display:grid;grid-template-columns:100px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid rgba(26,20,16,0.1)"><div style="font-family:'Bebas Neue',sans-serif;color:#C8391A;font-weight:700;font-size:14px">October</div><div><div style="font-size:15px;color:#1A1410;font-weight:600;margin-bottom:4px">Zombie Crawl</div><div style="font-size:13.5px;color:#5C4A3A">Halloween-inspired pub crawl across multiple venues with costumes, DJs, and themed entertainment.</div></div></div>
+      <div style="display:grid;grid-template-columns:100px 1fr;gap:24px;padding:20px 0"><div style="font-family:'Bebas Neue',sans-serif;color:#C8391A;font-weight:700;font-size:14px">Dec 31</div><div><div style="font-size:15px;color:#1A1410;font-weight:600;margin-bottom:4px">New Year's Eve — Champagne &amp; Pearls</div><div style="font-size:13.5px;color:#5C4A3A">Chet's Dallas hosts the premier NYE celebration with Reunion Tower fireworks views.</div></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+</sc-if>
+
+<sc-if value="{{ isDining }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Dining">
+
+<section style="background:linear-gradient(160deg,#1A1410,#2C1F16 60%,#1A1410);padding:150px clamp(20px,5vw,80px) 90px">
+  <div style="max-width:1280px;margin:0 auto">
+    <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#C4A97E;margin-bottom:22px">The Ultimate Food Guide</div>
+    <h1 style="font-family: 'Bebas Neue',sans-serif; font-size: clamp(36px,5.6vw,68px); color: #F5F0E8; font-weight: 700; margin: 0 0 24px; max-width: 620px">Six Must-Visit Restaurants in the <em style="font-style:italic;color:#C4A97E">West End</em></h1>
+    <p style="font-size: 17px; line-height: 1.7; color: rgba(245,240,232,0.75); max-width: 600px; margin: 0">From award-winning steakhouses to authentic street tacos — every flavor of downtown Dallas lives here, on N Market Street.</p>
+  </div>
+</section>
+
+<section style="background:#EDE6D6;padding:56px clamp(20px,5vw,80px)">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;text-align:center">
+    <div><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,3.5vw,44px);color:#C8391A;font-weight:700">6</div><div style="font-size:13px;color:#5C4A3A;margin-top:8px">Award-winning restaurants all on N Market Street</div></div>
+    <div><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,3.5vw,44px);color:#C8391A;font-weight:700">2</div><div style="font-size:13px;color:#5C4A3A;margin-top:8px">Dallas Observer Best of Dallas 2025 winners</div></div>
+    <div><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,3.5vw,44px);color:#C8391A;font-weight:700">5</div><div style="font-size:13px;color:#5C4A3A;margin-top:8px">Restaurants offering happy hour daily</div></div>
+  </div>
+</section>
+
+<section style="background:#FAF8F4;border-top:1px solid rgba(26,20,16,0.08)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+    <div style="background-image:linear-gradient(160deg,rgba(26,20,16,0.15),rgba(139,115,85,0.12)),url('uploads/the-liam-steakhouse-sm.webp');background-size:cover;background-position:center"></div>
+    <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Modern Steakhouse</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3vw,36px);color:#1A1410;font-weight:700;margin:0 0 8px">The Liam's Steakhouse</h2>
+      <div style="font-family:'Bebas Neue',sans-serif;font-style:italic;font-size:16px;color:#C8391A;margin-bottom:16px">Where Elegance Meets Flavor</div>
+      <div style="display:inline-block;font-size:11px;letter-spacing:0.5px;color:#8B7355;border:1px solid #8B7355;padding:6px 12px;border-radius:2px;margin-bottom:20px;width:fit-content">Readers' Choice — Best Steakhouse Dallas 2025 ★</div>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 16px">Located in the vibrant West End Historic District, The Liam's Steakhouse delivers a refined dining experience that blends classic steakhouse tradition with a modern, elevated touch. Known for its premium cuts, fresh seafood, and expertly crafted cocktails, it has quickly positioned itself as a standout destination for both locals and visitors seeking quality and atmosphere in one place.</p>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 22px">From signature dishes like tender steaks and seafood selections to indulgent desserts, every plate is designed with attention to detail and bold flavor. The elegant yet welcoming ambiance makes it ideal for date nights, business dinners, and special celebrations.</p>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:6px"><strong style="color:#1A1410">Happy Hour:</strong> Monday – Friday · 11am – 4pm</div>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:18px"><strong style="color:#1A1410">Private Events:</strong> Private dining spaces · Custom menu options · Corporate &amp; social events · Off-site catering available</div>
+      <div style="font-size:13px;color:#5C4A3A;line-height:1.8">1713 N Market St · Dallas, TX 75202<br>214-468-4729 · theliamssteakhouse.com · @theliamssteakhouse</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+    <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center;order:2">
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Mexican Cuisine · Scratch Kitchen</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3vw,36px);color:#1A1410;font-weight:700;margin:0 0 8px">RJ Mexican Cuisine</h2>
+      <div style="font-family:'Bebas Neue',sans-serif;font-style:italic;font-size:16px;color:#C8391A;margin-bottom:16px">A True Taste of Mexico in the West End</div>
+      <div style="font-size:12.5px;color:#8B7355;margin-bottom:20px">Top 10 Mexican Restaurants Downtown Dallas — TripAdvisor · Top 14 Tex-Mex Restaurants — Dallas Observer</div>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 16px">RJ Mexican Cuisine brings authentic Mexican flavors to downtown Dallas with a vibrant and welcoming atmosphere. Known for its bold dishes, handcrafted margaritas, and lively setting, RJ offers a dining experience that captures the essence of Mexican culture.</p>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 22px">From sizzling fajitas and tacos to enchiladas and house specialties, every dish is made with fresh ingredients and traditional inspiration.</p>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:6px"><strong style="color:#1A1410">Happy Hour:</strong> Monday – Friday · 11am – 6pm</div>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:18px"><strong style="color:#1A1410">Private Events:</strong> Private and semi-private spaces · Custom food &amp; drink packages · Ideal for celebrations and corporate events · Group reservations available</div>
+      <div style="font-size:13px;color:#5C4A3A;line-height:1.8">1701 N Market St #102 · Dallas, TX 75202<br>214-744-1420 · rjmexicancuisine.com · @rjmexicancuisine</div>
+    </div>
+    <div style="background-image:linear-gradient(150deg,rgba(44,31,22,0.12),rgba(200,57,26,0.1)),url('uploads/rj-mexican-cuisine-sm.webp');background-size:cover;background-position:center;order:1"></div>
+  </div>
+</section>
+
+<section style="background:#FAF8F4;border-top:1px solid rgba(26,20,16,0.08)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+    <div style="background-image:linear-gradient(150deg,rgba(26,42,26,0.12),rgba(26,20,16,0.12)),url('uploads/3eleven-kitchen-sm.webp');background-size:cover;background-position:center"></div>
+    <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Modern American · Cocktails</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3vw,36px);color:#1A1410;font-weight:700;margin:0 0 8px">3Eleven Kitchen &amp; Cocktails</h2>
+      <div style="font-family:'Bebas Neue',sans-serif;font-style:italic;font-size:16px;color:#C8391A;margin-bottom:16px">Where Flavor, Music, and Ambiance Meet</div>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 12px"><strong style="color:#1A1410">Beats &amp; Brunch</strong> (Every Sunday) — Live DJ sets, high-energy vibes, and a curated brunch menu. One of the most popular weekly events in the West End.</p>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 16px"><strong style="color:#1A1410">Christmas in July</strong> — Themed décor, specialty drinks, and a vibrant atmosphere.</p>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 22px">3Eleven offers a modern American dining experience elevated by a vibrant social atmosphere. Known for its stylish interior, curated menu, and craft cocktails, it has become a go-to destination for those looking to enjoy exceptional food and an unforgettable vibe.</p>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:6px"><strong style="color:#1A1410">Happy Hour:</strong> Monday – Friday · 4pm – 7pm</div>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:18px"><strong style="color:#1A1410">Private Events:</strong> Private dining spaces · Custom food &amp; cocktail menus · Corporate &amp; social events</div>
+      <div style="font-size:13px;color:#5C4A3A;line-height:1.8">311 N Market St #100 · Dallas, TX 75202<br>214-744-1423 · 3elevendallas.com · @3elevendallas</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+    <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center;order:2">
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Authentic Texas BBQ</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3vw,36px);color:#1A1410;font-weight:700;margin:0 0 8px">Moak's Family Texas BBQ</h2>
+      <div style="font-family:'Bebas Neue',sans-serif;font-style:italic;font-size:16px;color:#C8391A;margin-bottom:16px">Where Smoke, Tradition, and Bold Flavor Come Together</div>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 16px">Moak's Family Texas BBQ delivers a true Texas barbecue experience rooted in tradition and bold flavor. Known for its slow-smoked meats and authentic preparation techniques, Moaks brings the essence of Texas BBQ to downtown Dallas.</p>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 22px">From perfectly smoked brisket and tender ribs to classic sides and hearty plates, every dish reflects time, craft, and dedication. The rustic yet welcoming atmosphere makes it the perfect spot for casual dining and group gatherings.</p>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:18px"><strong style="color:#1A1410">Catering:</strong> Group dining options · Custom catering packages · Corporate &amp; social events · Off-site catering available</div>
+      <div style="font-size:13px;color:#5C4A3A;line-height:1.8">302 N Market St · Dallas, TX 75202<br>214-758-0255 · moakstexasbbq.com · @moakstexasbbq</div>
+    </div>
+    <div style="background-image:linear-gradient(150deg,rgba(200,57,26,0.1),rgba(44,31,22,0.12)),url('uploads/moaks-family-sm.webp');background-size:cover;background-position:center;order:1"></div>
+  </div>
+</section>
+
+<section style="background:#FAF8F4;border-top:1px solid rgba(26,20,16,0.08)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+    <div style="background-image:linear-gradient(150deg,rgba(26,20,16,0.12),rgba(26,20,16,0.15)),url('uploads/chets-dallas-sm.webp');background-size:cover;background-position:center"></div>
+    <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Irish-American · Social Dining</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3vw,36px);color:#1A1410;font-weight:700;margin:0 0 8px">Chet's Dallas</h2>
+      <div style="font-family:'Bebas Neue',sans-serif;font-style:italic;font-size:16px;color:#C8391A;margin-bottom:16px">Where Food, Drinks, and Vibes Come Together</div>
+      <div style="display:inline-block;font-size:11px;letter-spacing:0.5px;color:#8B7355;border:1px solid #8B7355;padding:6px 12px;border-radius:2px;margin-bottom:20px;width:fit-content">Readers' Choice — Best Mac &amp; Cheese Dallas 2025 ★</div>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 16px">Chet's Dallas offers a dynamic Irish-American dining experience that blends comfort food, craft cocktails, and a lively social atmosphere. From classics like Fish &amp; Chips and Shepherd's Pie to elevated comfort favorites, the menu is designed to satisfy both casual diners and those seeking a curated experience.</p>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 22px">At New Year's Eve, Chet's becomes the premier spot for the Champagne &amp; Pearls celebration — with a prime view of Reunion Tower's iconic fireworks show.</p>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:6px"><strong style="color:#1A1410">Happy Hour:</strong> Monday – Friday · 11am – 6pm</div>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:18px"><strong style="color:#1A1410">Private Events:</strong> Private and semi-private spaces · Custom food &amp; drink packages · Ideal for celebrations and corporate events · Group reservations available</div>
+      <div style="font-size:13px;color:#5C4A3A;line-height:1.8">208 N Market St · Dallas, TX 75202<br>214-613-6500 · chetsdallas.com · @chetsdallas</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08);border-bottom:1px solid rgba(26,20,16,0.08)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+    <div style="padding:70px clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center;order:2">
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:14px">Street Tacos · Modern Edge</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3vw,36px);color:#1A1410;font-weight:700;margin:0 0 8px">Más Street Tacos</h2>
+      <div style="font-family:'Bebas Neue',sans-serif;font-style:italic;font-size:16px;color:#C8391A;margin-bottom:16px">Tacos That Bring the Energy of the Streets to the West End</div>
+      <div style="display:inline-block;font-size:11px;letter-spacing:0.5px;color:#F5F0E8;background:#C8391A;padding:6px 12px;border-radius:2px;margin-bottom:20px;width:fit-content">TACO TUESDAY · All Day · $2.99 Trompo Loco</div>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 16px">Más Street Tacos delivers a fresh, bold take on street-style Mexican food right in the West End. With a concept built around flavor, speed, and authenticity, it's a spot where casual dining meets crave-worthy quality.</p>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 22px">From birria tacos to loaded creations, every option is designed to be satisfying, shareable, and full of character.</p>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:18px"><strong style="color:#1A1410">Catering:</strong> Custom taco catering options · Ideal for corporate &amp; social events · Off-site catering available</div>
+      <div style="font-size:13px;color:#5C4A3A;line-height:1.8">1722 N Market St · Dallas, TX 75202<br>214-468-4735 · getmastacos.com · @getmastacos</div>
+    </div>
+    <div style="background-image:linear-gradient(150deg,rgba(200,57,26,0.2),rgba(139,115,85,0.25)),url('uploads/mas-street-tacos-sm.webp');background-size:cover;background-position:center;order:1"></div>
+  </div>
+</section>
+
+</main>
+</sc-if>
+
+<sc-if value="{{ isAttractions }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Attractions">
+
+<section style="background:linear-gradient(160deg,#1A1410,#2C1F16 60%,#1A1410);padding:150px clamp(20px,5vw,80px) 90px">
+  <div style="max-width:1280px;margin:0 auto">
+    <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#C4A97E;margin-bottom:22px">Nearby Attractions</div>
+    <h1 style="font-family: 'Bebas Neue',sans-serif; font-size: clamp(36px,5.6vw,68px); color: #F5F0E8; font-weight: 700; margin: 0 0 24px; max-width: 600px">World-Class Destinations at <em style="font-style:italic;color:#C4A97E">Your Doorstep</em></h1>
+    <p style="font-size: 17px; line-height: 1.7; color: rgba(245,240,232,0.75); max-width: 600px; margin: 0">The West End's location makes it unmatched — steps away from Dallas's most iconic cultural, historical, and natural landmarks.</p>
+  </div>
+</section>
+
+<section style="background:#FAF8F4">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+    <div style="background-image:linear-gradient(150deg,rgba(13,51,73,0.1),rgba(26,90,107,0.1)),url('uploads/dallas-world-aquarium-compressed-9e86a3ed-sm.webp');background-size:cover;background-position:center"></div>
+    <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚶 5 min walk · 0.2 miles</div>
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">Immersive Indoor Aquarium &amp; Rainforest</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.8vw,32px);color:#1A1410;font-weight:700;margin:0 0 16px">Dallas World Aquarium</h2>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 20px">More than an aquarium — it features immersive rainforest environments with exotic animals, birds, and marine life from around the world. Walk through lush jungle habitats, see sharks and rays up close, and explore ecosystems that combine education with an unforgettable visual experience.</p>
+      <div style="font-size:13px;color:#5C4A3A">1801 N Griffin St, Dallas, TX 75202 · 214-720-2224</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+    <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center;order:2">
+      <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚶 2 min walk · 0.09 miles</div>
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">History &amp; Human Rights Museum</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.8vw,32px);color:#1A1410;font-weight:700;margin:0 0 16px">Dallas Holocaust and Human Rights Museum</h2>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 20px">Situated in the historic West End, this museum offers a moving journey through the history of the Holocaust and the advancement of global human rights. Don't miss the groundbreaking Dimensions in Testimony theater — interact with lifelike holograms of Holocaust survivors.</p>
+      <div style="font-size:13px;color:#5C4A3A">300 N Houston St, Dallas, TX 75202 · 214-741-7500</div>
+    </div>
+    <div style="background-image:linear-gradient(150deg,rgba(26,20,16,0.12),rgba(61,61,61,0.12)),url('uploads/holocaust-human-rights-museum-compressed-56e772df-sm.webp');background-size:cover;background-position:center;order:1"></div>
+  </div>
+</section>
+
+<section style="background:#FAF8F4;border-top:1px solid rgba(26,20,16,0.08)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+    <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center;order:2">
+      <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚶 5 min walk · 0.2 miles</div>
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">Memorial · Philip Johnson Architecture</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.8vw,32px);color:#1A1410;font-weight:700;margin:0 0 16px">John F. Kennedy Memorial Plaza</h2>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 20px">Designed by the renowned architect Philip Johnson, this striking roofless "cenotaph" features white concrete walls that appear to float above the ground. It serves as a quiet, enclosed sanctuary designed to capture Kennedy's free spirit.</p>
+      <div style="font-size:13px;color:#5C4A3A">646 Main St, Dallas, TX 75202</div>
+    </div>
+    <div style="background-image:linear-gradient(150deg,rgba(26,20,16,0.08),rgba(26,20,16,0.1)),url('uploads/john-f-kennedy-compressed-sm.webp');background-size:cover;background-position:center;order:1"></div>
+  </div>
+</section>
+
+<section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+    <div style="background-image:linear-gradient(150deg,rgba(0,61,165,0.1),rgba(26,20,16,0.1)),url('uploads/perot-museum-of-nature-compressed-30ca7dfd-sm.webp');background-size:cover;background-position:center"></div>
+    <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚶 9 min walk · 0.4 miles</div>
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">Nature, Science &amp; Interactive Museum</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.8vw,32px);color:#1A1410;font-weight:700;margin:0 0 16px">Perot Museum of Nature and Science</h2>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 20px">A striking architectural masterpiece with five floors packed with wonders — towering dinosaur skeletons, dazzling gems, and hands-on engineering challenges. An unforgettable, interactive adventure designed to inspire explorers of all ages.</p>
+      <div style="font-size:13px;color:#5C4A3A">2201 N Field St, Dallas, TX 75201 · 214-428-5555</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#FAF8F4;border-top:1px solid rgba(26,20,16,0.08)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+    <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center;order:2">
+      <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚶 15 min walk · 0.6 miles</div>
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">Iconic Landmark · Observation Deck</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.8vw,32px);color:#1A1410;font-weight:700;margin:0 0 16px">Reunion Tower</h2>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 20px">One of Dallas's most iconic landmarks — the glowing geodesic dome that lights up the skyline. Standing at 561 feet (171 m), it offers breathtaking panoramic views from its GeO-Deck observation level. At New Year's Eve, the Reunion Tower fireworks display is one of the most spectacular in Texas.</p>
+      <div style="font-size:13px;color:#5C4A3A">300 Reunion Blvd E, Dallas, TX 75207 · 214-665-4299</div>
+    </div>
+    <div style="background-image:linear-gradient(150deg,rgba(26,26,58,0.1),rgba(200,57,26,0.1)),url('uploads/reunion-tower-compressed-4d75e9f0-sm.webp');background-size:cover;background-position:center;order:1"></div>
+  </div>
+</section>
+
+<section style="background:#F3EDE2;border-top:1px solid rgba(26,20,16,0.08)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:420px">
+    <div style="background-image:linear-gradient(150deg,rgba(0,61,165,0.1),rgba(26,20,16,0.12)),url('uploads/american-airlines-compressed-sm.webp');background-size:cover;background-position:center"></div>
+    <div style="padding:64px clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:12px;color:#C8391A;font-weight:600;margin-bottom:10px">🚗 Minutes away</div>
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">Sports &amp; Entertainment Arena</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.8vw,32px);color:#1A1410;font-weight:700;margin:0 0 16px">American Airlines Center</h2>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0">Home of the Dallas Stars (NHL) and Dallas Mavericks (NBA) — one of Dallas's premier sports and entertainment venues. With a capacity of over 20,000 people, it hosts major concerts, sporting events, and international shows.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#1A1410;padding:96px clamp(20px,5vw,80px)">
+  <div style="max-width:1000px;margin:0 auto;text-align:center">
+    <img src="uploads/wild-bills-western-store-sm.webp" alt="Wild Bill's Western Store" style="max-width:280px;width:100%;height:auto;border-radius:2px;margin-bottom:36px">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,42px);color:#F5F0E8;font-weight:700;margin:0 0 24px">Take Home a Piece of Texas</h2>
+    <p style="font-size:16px;line-height:1.75;color:rgba(245,240,232,0.75);max-width:680px;margin:0 auto 40px">Wild Bill's Western Store — right in the West End at 311 N Market St — is the premier destination for authentic western wear, accessories, and Texas souvenirs.</p>
+    <div style="font-size:13px;color:#C4A97E;letter-spacing:0.5px;margin-bottom:40px">Outback Trading Co. · Tony Lama · Justin Belts · Bailey · AndWest · MYRA Bag</div>
+    <div style="display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:44px">
+      <div style="text-align:center"><div style="font-size:28px;margin-bottom:8px">👠</div><div style="font-size:12px;color:rgba(245,240,232,0.7)">Boots</div></div>
+      <div style="text-align:center"><div style="font-size:28px;margin-bottom:8px">🤠</div><div style="font-size:12px;color:rgba(245,240,232,0.7)">Hats</div></div>
+      <div style="text-align:center"><div style="font-size:28px;margin-bottom:8px">👜</div><div style="font-size:12px;color:rgba(245,240,232,0.7)">Bags</div></div>
+      <div style="text-align:center"><div style="font-size:28px;margin-bottom:8px">🥬</div><div style="font-size:12px;color:rgba(245,240,232,0.7)">Belts</div></div>
+      <div style="text-align:center"><div style="font-size:28px;margin-bottom:8px">🧡</div><div style="font-size:12px;color:rgba(245,240,232,0.7)">Outerwear</div></div>
+      <div style="text-align:center"><div style="font-size:28px;margin-bottom:8px">💎</div><div style="font-size:12px;color:rgba(245,240,232,0.7)">Accessories</div></div>
+    </div>
+    <div style="font-size:13px;color:rgba(245,240,232,0.6);line-height:1.8">214-954-1050 · wildbillswestern.com<br>311 N Market St #101 · Dallas, TX 75202</div>
+  </div>
+</section>
+
+</main>
+</sc-if>
+
+<sc-if value="{{ isStay }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Stay">
+
+<section style="background:linear-gradient(160deg,#1A1410,#2C1F16 60%,#1A1410);padding:150px clamp(20px,5vw,80px) 90px">
+  <div style="max-width:1280px;margin:0 auto">
+    <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#C4A97E;margin-bottom:22px">Hotels &amp; Stay</div>
+    <h1 style="font-family: 'Bebas Neue',sans-serif; font-size: clamp(36px,5.6vw,68px); color: #F5F0E8; font-weight: 700; margin: 0 0 24px; max-width: 900px">Sleep Steps Away from <em style="font-style:italic;color:#C4A97E">Everything</em></h1>
+    <p style="font-size:17px;line-height:1.7;color:rgba(245,240,232,0.75);max-width:680px;margin:0">From the hotel on-site to landmark properties within walking distance — the West End puts you right in the middle of the best Dallas has to offer.</p>
+  </div>
+</section>
+
+<section style="background:#EDE6D6;padding:96px clamp(20px,5vw,80px)">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+    <div>
+      <div style="display:inline-block;font-size:12px;color:#F5F0E8;background:#C8391A;padding:8px 16px;border-radius:2px;margin-bottom:22px">⭐ Closest to West End · 4 min walk</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,3vw,34px);color:#1A1410;font-weight:700;margin:0 0 8px">SpringHill Suites by Marriott Dallas Downtown / West End</h2>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:22px">1907 N Lamar St, Dallas, TX 75202</div>
+      <p style="font-size:15px;line-height:1.75;color:#5C4A3A;margin:0 0 22px">The closest hotel to the West End Historic District — just a 4-minute walk from the heart of the action. Newly renovated suites, full amenities, and the best access to everything the West End has to offer, from restaurants to nearby attractions.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px">
+        <span style="font-size:11.5px;padding:7px 13px;background:#fff;color:#5C4A3A;border-radius:20px">Newly renovated suites</span>
+        <span style="font-size:11.5px;padding:7px 13px;background:#fff;color:#5C4A3A;border-radius:20px">Complimentary Hot Breakfast Buffet</span>
+        <span style="font-size:11.5px;padding:7px 13px;background:#fff;color:#5C4A3A;border-radius:20px">In/Outdoor Meeting Space</span>
+        <span style="font-size:11.5px;padding:7px 13px;background:#fff;color:#5C4A3A;border-radius:20px">Secured Valet Parking</span>
+        <span style="font-size:11.5px;padding:7px 13px;background:#fff;color:#5C4A3A;border-radius:20px">Business Center</span>
+        <span style="font-size:11.5px;padding:7px 13px;background:#fff;color:#5C4A3A;border-radius:20px">Shuttle Services Available</span>
+      </div>
+      <div style="background:#fff;padding:22px;border-radius:2px;margin-bottom:20px">
+        <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#9E8775;margin-bottom:12px">Shuttle Services</div>
+        <div style="font-size:14px;color:#1A1410;margin-bottom:6px">Cowboys Gameday Shuttle: $100/person (RT)</div>
+        <div style="font-size:13px;color:#5C4A3A">Contact: Lee.Clayton@aimbridge.com</div>
+      </div>
+      <div style="font-size:14px;color:#5C4A3A">214-999-0500</div>
+    </div>
+    <div style="aspect-ratio:4/5;border-radius:2px;background-image:linear-gradient(160deg,rgba(26,20,16,0.1),rgba(200,57,26,0.1)),url('uploads/springhill-suites-compressed-sm.webp');background-size:cover;background-position:center"></div>
+  </div>
+</section>
+
+<section style="padding:96px clamp(20px,5vw,80px);background:#FAF8F4">
+  <div style="max-width:1280px;margin:0 auto">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3.2vw,38px);color:#1A1410;font-weight:700;margin:0 0 32px">More Hotels Nearby</h2>
+    <div style="position:relative">
+    <div onClick="{{ scrollHotelsLeft }}" style="position:absolute;left:-22px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#1A1410;color:#F5F0E8;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,0.2)">←</div>
+    <div onClick="{{ scrollHotelsRight }}" style="position:absolute;right:-22px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#1A1410;color:#F5F0E8;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,0.2)">→</div>
+    <div ref="{{ hotelsScrollRef }}" id="hotels-scroll" style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:none;-ms-overflow-style:none">
+      <div style="background:#fff;flex:0 0 280px;scroll-snap-align:start;border-radius:2px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.06)"><div style="width:100%;aspect-ratio:16/10;background-image:url('uploads/fairmont-dallas-compressed-sm.webp');background-size:cover;background-position:center"></div><div style="padding:26px"><div style="font-size:11px;color:#C8391A;font-weight:600;margin-bottom:8px">🚶 12 min · 0.5 mi</div><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#1A1410;font-weight:600;margin-bottom:8px">Fairmont Dallas</div><div style="font-size:12.5px;color:#5C4A3A">1717 N Akard St · Dallas, TX 75201<br>214-720-2020</div></div></div>
+      <div style="background:#fff;flex:0 0 280px;scroll-snap-align:start;border-radius:2px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.06)"><div style="width:100%;aspect-ratio:16/10;background-image:url('uploads/omni-dallas-compressed-sm.webp');background-size:cover;background-position:center"></div><div style="padding:26px"><div style="font-size:11px;color:#C8391A;font-weight:600;margin-bottom:8px">🚶 12 min · 0.5 mi</div><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#1A1410;font-weight:600;margin-bottom:8px">Omni Dallas</div><div style="font-size:12.5px;color:#5C4A3A">555 S Lamar St · Dallas, TX 75202<br>214-744-6664</div></div></div>
+      <div style="background:#fff;flex:0 0 280px;scroll-snap-align:start;border-radius:2px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.06)"><div style="width:100%;aspect-ratio:16/10;background-image:url('uploads/hyatt-regency-compressed-sm.webp');background-size:cover;background-position:center"></div><div style="padding:26px"><div style="font-size:11px;color:#C8391A;font-weight:600;margin-bottom:8px">🚶 13 min · 0.6 mi</div><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#1A1410;font-weight:600;margin-bottom:8px">Hyatt Regency Dallas</div><div style="font-size:12.5px;color:#5C4A3A">300 Reunion Blvd · Dallas, TX 75207<br>214-651-1234</div></div></div>
+      <div style="background:#fff;flex:0 0 280px;scroll-snap-align:start;border-radius:2px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.06)"><div style="width:100%;aspect-ratio:16/10;background-image:url('uploads/magnolia-dallas-compressed-sm.webp');background-size:cover;background-position:center"></div><div style="padding:26px"><div style="font-size:11px;color:#C8391A;font-weight:600;margin-bottom:8px">🚶 15 min · 0.6 mi</div><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#1A1410;font-weight:600;margin-bottom:8px">Magnolia Dallas Downtown</div><div style="font-size:12.5px;color:#5C4A3A">1401 Commerce St · Dallas, TX 75201<br>214-915-6500</div></div></div>
+      <div style="background:#fff;flex:0 0 280px;scroll-snap-align:start;border-radius:2px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.06)"><div style="width:100%;aspect-ratio:16/10;background-image:url('uploads/the-westin-dallas-compressed-sm.webp');background-size:cover;background-position:center"></div><div style="padding:26px"><div style="font-size:11px;color:#C8391A;font-weight:600;margin-bottom:8px">🚶 9 min · 0.4 mi</div><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#1A1410;font-weight:600;margin-bottom:8px">The Westin Dallas Downtown</div><div style="font-size:12.5px;color:#5C4A3A">1201 Main Street · Dallas, TX 75202<br>972-584-6650</div></div></div>
+      <div style="background:#fff;flex:0 0 280px;scroll-snap-align:start;border-radius:2px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.06)"><div style="width:100%;aspect-ratio:16/10;background-image:url('uploads/hilton-anatole-compressed-sm.webp');background-size:cover;background-position:center"></div><div style="padding:26px"><div style="font-size:11px;color:#C8391A;font-weight:600;margin-bottom:8px">🚗 2.2 miles</div><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#1A1410;font-weight:600;margin-bottom:8px">Hilton Anatole</div><div style="font-size:12.5px;color:#5C4A3A">2201 N Stemmons Fwy · Dallas, TX 75207<br>214-748-1200</div></div></div>
+      <div style="background:#fff;flex:0 0 280px;scroll-snap-align:start;border-radius:2px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.06)"><div style="width:100%;aspect-ratio:16/10;background-image:url('uploads/renaissance-dallas-compressed-sm.webp');background-size:cover;background-position:center"></div><div style="padding:26px"><div style="font-size:11px;color:#C8391A;font-weight:600;margin-bottom:8px">🚗 2.5 miles</div><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#1A1410;font-weight:600;margin-bottom:8px">Renaissance Dallas Hotel</div><div style="font-size:12.5px;color:#5C4A3A">2222 N Stemmons Fwy · Dallas, TX 75207<br>214-631-2222</div></div></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</sc-if>
+
+<sc-if value="{{ isVisit }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Visit">
+
+<section style="background:linear-gradient(160deg,#1A1410,#2C1F16 60%,#1A1410);padding:150px clamp(20px,5vw,80px) 90px">
+  <div style="max-width:1280px;margin:0 auto">
+    <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#C4A97E;margin-bottom:22px">Plan Your Visit</div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5.6vw,68px);color:#F5F0E8;font-weight:700;margin:0 0 24px;max-width:820px">Everything You Need to <em style="font-style:italic;color:#C4A97E">Get Here</em></h1>
+    <p style="font-size:17px;line-height:1.7;color:rgba(245,240,232,0.75);max-width:700px;margin:0">Maps, directions, parking, transportation, and your complete guide to the West End Historic District.</p>
+  </div>
+</section>
+
+<section style="padding:96px clamp(20px,5vw,80px);background:#FAF8F4">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;background:rgba(26,20,16,0.08)">
+    <div style="background:#fff;padding:40px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:21px;color:#1A1410;font-weight:600;margin-bottom:14px">By Car / Driving</div>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 16px">The West End is located in downtown Dallas, easily accessible from I-35E, US-75, and the Woodall Rodgers Freeway.</p>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:8px"><strong style="color:#1A1410">Main intersection:</strong> N Market St &amp; Ross Ave, Dallas, TX 75202</div>
+      <div style="font-size:13px;color:#5C4A3A"><strong style="color:#1A1410">Parking:</strong> Multiple surface lots and garages throughout the district. Look for lots on N Record St and Pacific Ave.</div>
+    </div>
+    <div style="background:#fff;padding:40px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:21px;color:#1A1410;font-weight:600;margin-bottom:14px">By Transit / DART Light Rail</div>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 16px">The West End Station is on the Green and Orange Lines of the DART Light Rail system — directly serving the district.</p>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:8px"><strong style="color:#1A1410">Station:</strong> West End Station, N Market St</div>
+      <div style="font-size:13px;color:#5C4A3A">DART connects to Dallas Fort Worth International Airport.</div>
+    </div>
+    <div style="background:#fff;padding:40px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:21px;color:#1A1410;font-weight:600;margin-bottom:14px">Closest Hotel — SpringHill Suites</div>
+      <div style="font-size:13px;color:#5C4A3A;margin-bottom:8px">1907 N Lamar St, Dallas, TX 75202<br>214-999-0500</div>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 8px">Just 4 minutes walk from the heart of the West End.</p>
+    </div>
+    <div style="background:#fff;padding:40px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:21px;color:#1A1410;font-weight:600;margin-bottom:14px">Contact &amp; Advertising</div>
+      <p style="font-size:14.5px;line-height:1.75;color:#5C4A3A;margin:0 0 16px">For visitor information, event inquiries, or advertising opportunities:</p>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#C8391A;font-weight:700;margin-bottom:10px">469-349-5646</div>
+      <div style="font-size:13.5px;color:#5C4A3A;font-style:italic">Make your brand leave a mark where everyone can see it.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 clamp(20px,5vw,80px) 96px;background:#FAF8F4">
+  <div style="max-width:640px;margin:0 auto">
+    <img src="uploads/map-sm.webp" alt="West End Historic District Map" style="width:100%;height:auto;border-radius:2px;display:block;box-shadow:0 4px 20px rgba(0,0,0,0.1)">
+  </div>
+</section>
+
+<section style="background:#C8391A;padding:96px clamp(20px,5vw,80px);text-align:center">
+  <div style="max-width:700px;margin:0 auto">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,42px);color:#F5F0E8;font-weight:700;margin:0 0 10px">Make Your Brand <em style="font-style:italic;color:#1A1410">Leave a Mark</em></h2>
+    <p style="font-size:16px;color:rgba(245,240,232,0.9);margin:0 0 28px">Where everyone can see it</p>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;color:#1A1410;font-weight:700;margin-bottom:16px">469-349-5646</div>
+    <p style="font-size:14px;color:rgba(245,240,232,0.85);margin:0">Flexible options to fit your goals · Let's Talk</p>
+  </div>
+</section>
+
+</main>
+</sc-if>
+
+<footer style="background:#1A1410;padding:72px clamp(20px,5vw,80px) 32px">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(245,240,232,0.1)">
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:#F5F0E8;font-weight:700;margin-bottom:8px">West End Historic District</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-style:italic;font-size:14px;color:#C4A97E;margin-bottom:14px">Where Dallas Began</div>
+      <div style="font-size:13px;color:rgba(245,240,232,0.55)">Downtown Dallas, Texas</div>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">Explore</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a onClick="{{ goHistory }}" href="javascript:void(0)" style="font-size:13.5px;color:rgba(245,240,232,0.75)">History &amp; Identity</a>
+        <a onClick="{{ goEvents }}" href="javascript:void(0)" style="font-size:13.5px;color:rgba(245,240,232,0.75)">Signature Events</a>
+        <a onClick="{{ goDining }}" href="javascript:void(0)" style="font-size:13.5px;color:rgba(245,240,232,0.75)">Dining Guide</a>
+        <a onClick="{{ goAttractions }}" href="javascript:void(0)" style="font-size:13.5px;color:rgba(245,240,232,0.75)">Attractions</a>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">Visit</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a onClick="{{ goStay }}" href="javascript:void(0)" style="font-size:13.5px;color:rgba(245,240,232,0.75)">Hotels &amp; Stay</a>
+        <a onClick="{{ goVisit }}" href="javascript:void(0)" style="font-size:13.5px;color:rgba(245,240,232,0.75)">Plan Your Visit</a>
+        <a onClick="{{ goVisit }}" href="javascript:void(0)" style="font-size:13.5px;color:rgba(245,240,232,0.75)">Interactive Map</a>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9E8775;margin-bottom:16px">Contact</div>
+      <div style="font-size:13.5px;color:rgba(245,240,232,0.75);margin-bottom:8px">469-349-5646</div>
+      <div style="font-size:13.5px;color:rgba(245,240,232,0.75)">Visitor Information</div>
+    </div>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;padding-top:28px;font-size:12px;color:rgba(245,240,232,0.4);text-align:center">© DWEE, LLC. Dallas West End Historic District. All rights reserved.</div>
+</footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { page: 'home', isMobile: false, mobileOpen: false, heroIndex: 0, margaritaIndex: 0, tasteIndex: 0, zombieIndex: 0, texasOuIndex: 0, mapOpen: false, loading: true, preloaderDone: false };
+
+  texasOuImages = [
+    'uploads/7e98a3eb-e525-424a-a6d0-88457f769a7f-compressed-eb81b4ad-sm.webp',
+    'uploads/A7400941-compressed-sm.webp',
+    'uploads/image01-compressed-sm.webp',
+  ];
+
+  zombieImages = [
+    'uploads/IMG_5189-compressed-sm.webp',
+    'uploads/IMG_5197-compressed-sm.webp',
+    'uploads/IMG_5227-compressed-sm.webp',
+    'uploads/IMG_9417-compressed-sm.webp',
+    'uploads/IMG_9462-compressed-sm.webp',
+  ];
+
+  margaritaImages = [
+    'uploads/A7403644-compressed-sm.webp',
+    'uploads/A7403647-compressed-680abbe3-sm.webp',
+    'uploads/DSC08777-compressed-sm.webp',
+    'uploads/DSC08779-compressed-sm.webp',
+    'uploads/DSC08780-compressed-sm.webp',
+  ];
+
+  tasteImages = [
+    'uploads/DJI_20250601192244_0102_D-compressed-sm.webp',
+    'uploads/DSC07060-compressed-sm.webp',
+    'uploads/DSC07144-compressed-sm.webp',
+    'uploads/DSC07154-compressed-sm.webp',
+    'uploads/image02-compressed-sm.webp',
+  ];
+
+  heroImages = [
+    'uploads/3M8A0324-2-compressed-sm.webp',
+    'uploads/A7403647-compressed-sm.webp',
+    'uploads/image12-compressed-sm.webp',
+    'uploads/A7408334-compressed-sm.webp',
+    'uploads/Copia de _MG_9433-compressed-sm.webp',
+    'uploads/image06-compressed-sm.webp',
+    'uploads/dallas_107_6774_up_upscayl_2x_high-fidelity-4x-compressed-sm.webp',
+    'uploads/7e98a3eb-e525-424a-a6d0-88457f769a7f-compressed-sm.webp',
+  ];
+
+  componentDidMount() {
+    this.checkSize = () => this.setState({ isMobile: window.innerWidth < 920 });
+    this.checkSize();
+    window.addEventListener('resize', this.checkSize);
+    this.preloaderTimer = setTimeout(() => {
+      this.setState({ loading: false });
+      setTimeout(() => this.setState({ preloaderDone: true }), 500);
+    }, 1100);
+    this.heroTimer = setInterval(() => {
+      this.setState(s => ({ heroIndex: (s.heroIndex + 1) % this.heroImages.length }));
+    }, 6000);
+    this.margaritaTimer = setInterval(() => {
+      this.setState(s => ({ margaritaIndex: (s.margaritaIndex + 1) % this.margaritaImages.length }));
+    }, 4500);
+    this.tasteTimer = setInterval(() => {
+      this.setState(s => ({ tasteIndex: (s.tasteIndex + 1) % this.tasteImages.length }));
+    }, 4500);
+    this.zombieTimer = setInterval(() => {
+      this.setState(s => ({ zombieIndex: (s.zombieIndex + 1) % this.zombieImages.length }));
+    }, 4500);
+    this.texasOuTimer = setInterval(() => {
+      this.setState(s => ({ texasOuIndex: (s.texasOuIndex + 1) % this.texasOuImages.length }));
+    }, 4500);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.checkSize);
+    clearInterval(this.heroTimer);
+    clearInterval(this.margaritaTimer);
+    clearInterval(this.tasteTimer);
+    clearInterval(this.zombieTimer);
+    clearInterval(this.texasOuTimer);
+    clearTimeout(this.preloaderTimer);
+  }
+
+  nav(p) {
+    this.setState({ page: p, mobileOpen: false });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  renderVals() {
+    const page = this.state.page;
+    const heroSlides = this.heroImages.map((src, i) => ({
+      style: `position:absolute;inset:0;background-image:url('${src}');background-size:cover;background-position:center;opacity:${i === this.state.heroIndex ? 1 : 0};transition:opacity 1.6s ease-in-out;z-index:0`
+    }));
+    const margaritaSlides = this.margaritaImages.map((src, i) => ({
+      style: `position:absolute;inset:0;background-image:url('${src}');background-size:cover;background-position:center;opacity:${i === this.state.margaritaIndex ? 1 : 0};transition:opacity 1.6s ease-in-out`
+    }));
+    const tasteSlides = this.tasteImages.map((src, i) => ({
+      style: `position:absolute;inset:0;background-image:url('${src}');background-size:cover;background-position:center;opacity:${i === this.state.tasteIndex ? 1 : 0};transition:opacity 1.6s ease-in-out`
+    }));
+    const zombieSlides = this.zombieImages.map((src, i) => ({
+      style: `position:absolute;inset:0;background-image:url('${src}');background-size:cover;background-position:center;opacity:${i === this.state.zombieIndex ? 1 : 0};transition:opacity 1.6s ease-in-out`
+    }));
+    const texasOuSlides = this.texasOuImages.map((src, i) => ({
+      style: `position:absolute;inset:0;background-image:url('${src}');background-size:cover;background-position:center;opacity:${i === this.state.texasOuIndex ? 1 : 0};transition:opacity 1.6s ease-in-out`
+    }));
+    const linkStyle = (id) => `font-size:13px;font-weight:500;color:${page === id ? '#F5F0E8' : 'rgba(245,240,232,0.65)'};border-bottom:${page === id ? '1px solid #C8391A' : '1px solid transparent'};padding-bottom:4px`;
+    return {
+      page,
+      isHome: page === 'home',
+      isHistory: page === 'history',
+      isEvents: page === 'events',
+      isDining: page === 'dining',
+      isAttractions: page === 'attractions',
+      isStay: page === 'stay',
+      isVisit: page === 'visit',
+      isMobile: this.state.isMobile,
+      isDesktop: !this.state.isMobile,
+      mobileOpen: this.state.mobileOpen,
+      heroSlides,
+      margaritaSlides,
+      tasteSlides,
+      zombieSlides,
+      texasOuSlides,
+      hotelsScrollRef: this.hotelsScrollRef || (this.hotelsScrollRef = React.createRef()),
+      scrollHotelsLeft: () => { if (this.hotelsScrollRef.current) this.hotelsScrollRef.current.scrollBy({ left: -300, behavior: 'smooth' }); },
+      scrollHotelsRight: () => { if (this.hotelsScrollRef.current) this.hotelsScrollRef.current.scrollBy({ left: 300, behavior: 'smooth' }); },
+      historyQuoteStyle: `${this.state.isMobile ? 'position:static' : 'position:sticky;top:110px'};border-left:2px solid #C8391A;padding-left:24px`,
+      toggleMobile: () => this.setState(s => ({ mobileOpen: !s.mobileOpen })),
+      mapOpen: this.state.mapOpen,
+      showPreloader: !this.state.preloaderDone,
+      preloaderStyle: `position:fixed;inset:0;z-index:400;background:#C8391A;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:${this.state.loading ? 1 : 0};transition:opacity 0.5s ease;pointer-events:${this.state.loading ? 'auto' : 'none'}`,
+      openMap: () => this.setState({ mapOpen: true }),
+      closeMap: () => this.setState({ mapOpen: false }),
+      stopPropagation: (e) => e.stopPropagation(),
+      navLinkStyle_history: linkStyle('history'),
+      navLinkStyle_events: linkStyle('events'),
+      navLinkStyle_dining: linkStyle('dining'),
+      navLinkStyle_attractions: linkStyle('attractions'),
+      navLinkStyle_stay: linkStyle('stay'),
+      goHome: () => this.nav('home'),
+      goHistory: () => this.nav('history'),
+      goEvents: () => this.nav('events'),
+      goDining: () => this.nav('dining'),
+      goAttractions: () => this.nav('attractions'),
+      goStay: () => this.nav('stay'),
+      goVisit: () => this.nav('visit'),
+      goHomeMobile: () => this.nav('home'),
+      goHistoryMobile: () => this.nav('history'),
+      goEventsMobile: () => this.nav('events'),
+      goDiningMobile: () => this.nav('dining'),
+      goAttractionsMobile: () => this.nav('attractions'),
+      goStayMobile: () => this.nav('stay'),
+      goVisitMobile: () => this.nav('visit'),
+    };
+  }
+}
+</script>
+</body>
+</html>
